@@ -129,10 +129,10 @@
       </div>
 
       <!-- Stylish Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden relative group z-[60] w-10 h-10 flex flex-col justify-center items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
-        <span class="w-6 h-0.5 bg-white transition-all duration-300 transform group-[.open]:rotate-45 group-[.open]:translate-y-1.5"></span>
-        <span class="w-6 h-0.5 bg-white mt-1.5 transition-all duration-300 group-[.open]:opacity-0"></span>
-        <span class="w-6 h-0.5 bg-white mt-1.5 transition-all duration-300 transform group-[.open]:-rotate-45 group-[.open]:-translate-y-2.5"></span>
+      <button id="mobile-menu-btn" data-sound="hover" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden relative z-[60] w-10 h-10 flex flex-col justify-center items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <span id="bar-top" class="block w-6 h-0.5 bg-white transition-all duration-300 ease-in-out"></span>
+        <span id="bar-mid" class="block w-6 h-0.5 bg-white mt-1.5 transition-all duration-300 ease-in-out"></span>
+        <span id="bar-bottom" class="block w-6 h-0.5 bg-white mt-1.5 transition-all duration-300 ease-in-out"></span>
       </button>
     </div>
   </nav>
@@ -144,6 +144,11 @@
     <a href="#leadership" class="text-2xl font-bold text-white hover:text-accent transition-colors"><i class="fa-solid fa-users mr-3"></i>Leadership</a>
     <a href="#certifications" class="text-2xl font-bold text-white hover:text-accent transition-colors"><i class="fa-solid fa-award mr-3"></i>Certifications</a>
   </div>
+
+  <!-- Sound Toggle: hover sounds are on by default; this mutes/unmutes them -->
+  <button id="sound-toggle" type="button" aria-label="Mute hover sounds" aria-pressed="false" title="Mute hover sounds" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-zinc-900/90 backdrop-blur-md border border-zinc-700 text-white flex items-center justify-center shadow-lg hover:border-accent hover:text-accent transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+    <i class="fa-solid fa-volume-high text-lg" id="sound-icon"></i>
+  </button>
 
   <!-- Hero Section -->
   <header id="top" class="relative min-h-[100svh] flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden z-0">
@@ -189,17 +194,17 @@
         <a href="#projects" class="bg-accent text-black px-8 py-3 rounded-md font-bold hover:bg-sky-400 hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all transform hover:-translate-y-1 flex items-center justify-center">
           <i class="fa-solid fa-eye mr-2"></i>View My Work
         </a>
-        <a href="../path/to/your/CV_Saimond_James_M.pdf" download="CV_Saimond_James_M.pdf" class="bg-zinc-900 border border-zinc-700 text-white px-8 py-3 rounded-md font-bold hover:bg-zinc-800 hover:border-accent transition-all transform hover:-translate-y-1 flex items-center justify-center">
+        <a href="../resources/CV/CV_Saimond James M.pdf" download="CV_Saimond_James_M.pdf" class="bg-zinc-900 border border-zinc-700 text-white px-8 py-3 rounded-md font-bold hover:bg-zinc-800 hover:border-accent transition-all transform hover:-translate-y-1 flex items-center justify-center">
           <i class="fa-solid fa-download mr-2"></i>Download CV
         </a>
       </div>
 
       <!-- Social & Contact Links (Hero) -->
       <div class="flex justify-center items-center gap-8 pt-4">
-        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="text-zinc-400 hover:text-accent hover:scale-125 hover:-translate-y-1 transition-all duration-300 text-2xl" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/saimond-lin-ab5215299/" target="_blank" rel="noopener" class="text-zinc-400 hover:text-accent hover:scale-125 hover:-translate-y-1 transition-all duration-300 text-2xl" title="LinkedIn">
           <i class="fa-brands fa-linkedin"></i>
         </a>
-        <a href="https://github.com/yourprofile" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white hover:scale-125 hover:-translate-y-1 transition-all duration-300 text-2xl" title="GitHub">
+        <a href="https://github.com/SAI-ntax" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white hover:scale-125 hover:-translate-y-1 transition-all duration-300 text-2xl" title="GitHub">
           <i class="fa-brands fa-github"></i>
         </a>
         <a href="mailto:sjamesmlin@gmail.com" class="text-zinc-400 hover:text-accent hover:scale-125 hover:-translate-y-1 transition-all duration-300 text-2xl" title="Email Me">
@@ -265,7 +270,7 @@
       <div class="bg-zinc-900/80 backdrop-blur-sm rounded-xl overflow-hidden border border-zinc-800 flex flex-col md:flex-row group hover:border-zinc-600 transition-colors duration-300 shadow-lg">
 
         <div class="md:w-2/5 bg-zinc-800 relative min-h-[220px] sm:min-h-[300px] overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800" alt="COSMOS Platform Preview" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+          <img src="../resources/projects/COSMOS_UI.png" alt="COSMOS Platform Preview" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-zinc-900/80 to-transparent md:bg-gradient-to-r"></div>
         </div>
 
@@ -381,7 +386,7 @@
 
         <div class="bg-zinc-900/80 backdrop-blur-sm rounded-xl border border-zinc-800 overflow-hidden hover:border-accent hover:shadow-[0_0_20px_rgba(56,189,248,0.15)] hover:-translate-y-2 transition-all duration-300 flex flex-col group cursor-pointer">
           <div class="h-48 sm:h-56 bg-zinc-800 relative w-full overflow-hidden">
-            <img src="https://via.placeholder.com/1200x800?text=DOST+Certificate+(Click+Me)" alt="DOST Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
+            <img src="../resources/certificates/The AI Advantage Understanding AI and Why It Matters to Me and My Organization.jpg" alt="DOST Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
             <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none"></div>
           </div>
           <div class="p-6 flex-1 flex flex-col relative">
@@ -392,7 +397,7 @@
 
         <div class="bg-zinc-900/80 backdrop-blur-sm rounded-xl border border-zinc-800 overflow-hidden hover:border-accent hover:shadow-[0_0_20px_rgba(56,189,248,0.15)] hover:-translate-y-2 transition-all duration-300 flex flex-col group cursor-pointer">
           <div class="h-48 sm:h-56 bg-zinc-800 relative w-full overflow-hidden">
-            <img src="https://via.placeholder.com/1200x800?text=Google+Data+Analytics+(Click+Me)" alt="Google Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
+            <img src="../resources/certificates/Coursera data analytics cert (1).jpg" alt="Google Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
             <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none"></div>
           </div>
           <div class="p-6 flex-1 flex flex-col relative">
@@ -403,7 +408,7 @@
 
         <div class="bg-zinc-900/80 backdrop-blur-sm rounded-xl border border-zinc-800 overflow-hidden hover:border-accent hover:shadow-[0_0_20px_rgba(56,189,248,0.15)] hover:-translate-y-2 transition-all duration-300 flex flex-col group cursor-pointer">
           <div class="h-48 sm:h-56 bg-zinc-800 relative w-full overflow-hidden">
-            <img src="https://via.placeholder.com/1200x800?text=Google+Job+Search+AI+(Click+Me)" alt="Google Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
+            <img src="../resources/certificates/Ai Essentials.jpg" alt="Google Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
             <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none"></div>
           </div>
           <div class="p-6 flex-1 flex flex-col relative">
@@ -414,7 +419,7 @@
 
         <div class="bg-zinc-900/80 backdrop-blur-sm rounded-xl border border-zinc-800 overflow-hidden hover:border-accent hover:shadow-[0_0_20px_rgba(56,189,248,0.15)] hover:-translate-y-2 transition-all duration-300 flex flex-col group cursor-pointer">
           <div class="h-48 sm:h-56 bg-zinc-800 relative w-full overflow-hidden">
-            <img src="https://via.placeholder.com/1200x800?text=Python+Essentials+1+(Click+Me)" alt="Cisco Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
+            <img src="../resources/certificates/Python Essentials 1.jpg" alt="Cisco Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
             <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none"></div>
           </div>
           <div class="p-6 flex-1 flex flex-col relative">
@@ -425,12 +430,23 @@
 
         <div class="bg-zinc-900/80 backdrop-blur-sm rounded-xl border border-zinc-800 overflow-hidden hover:border-accent hover:shadow-[0_0_20px_rgba(56,189,248,0.15)] hover:-translate-y-2 transition-all duration-300 flex flex-col group cursor-pointer">
           <div class="h-48 sm:h-56 bg-zinc-800 relative w-full overflow-hidden">
-            <img src="https://via.placeholder.com/1200x800?text=Data+Analytics+Essentials+(Click+Me)" alt="Cisco Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
+            <img src="../resources/certificates/data_Analytics_essentials.jpg" alt="Cisco Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
             <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none"></div>
           </div>
           <div class="p-6 flex-1 flex flex-col relative">
             <h4 class="font-bold text-white text-lg mb-2 leading-tight">Data Analytics Essentials</h4>
             <p class="text-sm text-zinc-400 mb-6 flex items-center"><i class="fa-solid fa-building-columns mr-2"></i>Cisco &bull; Jun 2025</p>
+          </div>
+        </div>
+
+        <div class="bg-zinc-900/80 backdrop-blur-sm rounded-xl border border-zinc-800 overflow-hidden hover:border-accent hover:shadow-[0_0_20px_rgba(56,189,248,0.15)] hover:-translate-y-2 transition-all duration-300 flex flex-col group cursor-pointer">
+          <div class="h-48 sm:h-56 bg-zinc-800 relative w-full overflow-hidden">
+            <img src="../resources/certificates/CISCO_Intro to data science certificate.jpg" alt="Cisco Certificate" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onclick="openModal(this.src)">
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col relative">
+            <h4 class="font-bold text-white text-lg mb-2 leading-tight">Introduction toData Science</h4>
+            <p class="text-sm text-zinc-400 mb-6 flex items-center"><i class="fa-solid fa-building-columns mr-2"></i>Cisco &bull; May 2025</p>
           </div>
         </div>
 
@@ -445,10 +461,10 @@
 
       <!-- Social Media Icons (Footer) -->
       <div class="flex space-x-6 mb-6">
-        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent hover:scale-110 transition-all duration-300 shadow-md" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/saimond-lin-ab5215299/" target="_blank" rel="noopener" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent hover:scale-110 transition-all duration-300 shadow-md" title="LinkedIn">
           <i class="fa-brands fa-linkedin-in text-xl"></i>
         </a>
-        <a href="https://github.com/yourprofile" target="_blank" rel="noopener" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent hover:scale-110 transition-all duration-300 shadow-md" title="GitHub">
+        <a href="https://github.com/SAI-ntax" target="_blank" rel="noopener" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent hover:scale-110 transition-all duration-300 shadow-md" title="GitHub">
           <i class="fa-brands fa-github text-xl"></i>
         </a>
         <a href="mailto:sjamesmlin@gmail.com" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent hover:scale-110 transition-all duration-300 shadow-md" title="Email Me">
@@ -496,12 +512,29 @@
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileLinks = mobileMenu.querySelectorAll('a');
+    const barTop = document.getElementById('bar-top');
+    const barMid = document.getElementById('bar-mid');
+    const barBottom = document.getElementById('bar-bottom');
+    let menuOpen = false;
+
+    function setBarsOpen(open) {
+      if (open) {
+        barTop.style.transform = 'translateY(7px) rotate(45deg)';
+        barMid.style.opacity = '0';
+        barBottom.style.transform = 'translateY(-7px) rotate(-45deg)';
+      } else {
+        barTop.style.transform = '';
+        barMid.style.opacity = '1';
+        barBottom.style.transform = '';
+      }
+    }
 
     function toggleMobileMenu() {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      mobileBtn.classList.toggle('open');
-      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
-      if (!isOpen) {
+      menuOpen = !menuOpen;
+      mobileBtn.setAttribute('aria-expanded', String(menuOpen));
+      setBarsOpen(menuOpen);
+
+      if (menuOpen) {
         mobileMenu.classList.remove('hidden');
         mobileMenu.classList.add('flex');
         setTimeout(() => mobileMenu.classList.remove('opacity-0'), 10);
@@ -518,7 +551,7 @@
 
     mobileBtn.addEventListener('click', toggleMobileMenu);
     mobileLinks.forEach(link => link.addEventListener('click', () => {
-      if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      if (menuOpen) toggleMobileMenu();
     }));
 
     // ---------- Scroll reveal for sections ----------
@@ -617,6 +650,71 @@
       });
 
       start();
+    })();
+
+    // ---------- Hover sound effects + mute toggle ----------
+    (function () {
+      const STORAGE_KEY = 'sl-portfolio-muted';
+      const soundToggleBtn = document.getElementById('sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+
+      let muted = false;
+      try { muted = localStorage.getItem(STORAGE_KEY) === 'true'; } catch (e) { /* storage unavailable */ }
+
+      let audioCtx = null;
+      function getContext() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      // Short, soft blip — synthesized so no external audio file is needed
+      function playHoverTone() {
+        if (muted) return;
+        const ctx = getContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620 + Math.random() * 90, now);
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.05, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      function updateSoundIcon() {
+        soundIcon.className = muted ? 'fa-solid fa-volume-xmark text-lg' : 'fa-solid fa-volume-high text-lg';
+        soundToggleBtn.setAttribute('aria-pressed', String(muted));
+        const label = muted ? 'Unmute hover sounds' : 'Mute hover sounds';
+        soundToggleBtn.setAttribute('aria-label', label);
+        soundToggleBtn.title = label;
+      }
+      updateSoundIcon();
+
+      soundToggleBtn.addEventListener('click', () => {
+        muted = !muted;
+        try { localStorage.setItem(STORAGE_KEY, String(muted)); } catch (e) { /* storage unavailable */ }
+        updateSoundIcon();
+        getContext(); // also unlocks audio on this gesture
+      });
+
+      // Browsers require a user gesture before audio can play — unlock on first interaction
+      document.addEventListener('pointerdown', function unlock() {
+        getContext();
+        document.removeEventListener('pointerdown', unlock);
+      }, { once: true });
+
+      // Attach the hover chime to every link, button, and card-style hover target
+      document.querySelectorAll('a[href], button, .group').forEach(el => {
+        el.addEventListener('mouseenter', playHoverTone);
+      });
     })();
   </script>
 

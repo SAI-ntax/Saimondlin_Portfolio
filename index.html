@@ -18,12 +18,9 @@
     content="Portfolio of Saimond James M. Lin featuring 31 verified certificates, institutional project case studies, 4K teaser video, and CV."
   />
 
-  <!-- Minimal Swiss Architectural Favicon -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1.5'/%3E%3Ctext x='32' y='40' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='22' letter-spacing='1' fill='%23ffffff' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E"
-  />
+  <!-- Official Saimond Lin Brand Favicon -->
+  <link rel="icon" type="image/png" href="resources/logo/saimond-lin-mark.png" />
+  <link rel="apple-touch-icon" href="resources/logo/saimond-lin-mark.png" />
 
   <!-- Typography: Space Grotesk (Display), Inter (Prose), JetBrains Mono (Technical Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -523,6 +520,171 @@
       }
     }
 
+    /* ==================== ANIMATED LOGO PRELOADER & SPLIT CURTAIN ==================== */
+    body.is-loading {
+      overflow: hidden !important;
+    }
+
+    body.is-loading .hero-stagger {
+      animation: none !important;
+      opacity: 0 !important;
+      transform: translateY(24px) !important;
+    }
+
+    @keyframes logoMaskReveal {
+      0% {
+        clip-path: inset(100% 0 0 0);
+        opacity: 0;
+        transform: translateY(18px) scale(0.92);
+      }
+      100% {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes logoFloatBreath {
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.018);
+      }
+    }
+
+    @keyframes logoGlintSweep {
+      0% {
+        transform: translateX(-140%) skewX(-24deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateX(220%) skewX(-24deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bracketLockIn {
+      0% {
+        opacity: 0;
+        transform: scale(1.22);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    #preloader.is-gone {
+      display: none !important;
+      pointer-events: none;
+    }
+
+    .preloader-curtain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.5%;
+      background-color: #ffffff;
+      background-image: linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    #preloader-curtain-top {
+      top: 0;
+      border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+    }
+
+    #preloader-curtain-bottom {
+      bottom: 0;
+      border-top: 1px solid rgba(10, 10, 10, 0.08);
+    }
+
+    #preloader.is-exiting {
+      pointer-events: none;
+    }
+
+    #preloader.is-exiting #preloader-curtain-top {
+      transform: translateY(-102%);
+      border-bottom-color: #0a0a0a;
+    }
+
+    #preloader.is-exiting #preloader-curtain-bottom {
+      transform: translateY(102%);
+      border-top-color: #0a0a0a;
+    }
+
+    #preloader-stage {
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #preloader.is-exiting #preloader-stage {
+      opacity: 0;
+      transform: translateY(-18px) scale(1.04);
+    }
+
+    #preloader-meta-top,
+    #preloader-meta-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+
+    #preloader.is-exiting #preloader-meta-top,
+    #preloader.is-exiting #preloader-meta-bottom {
+      opacity: 0;
+    }
+
+    .preloader-frame {
+      animation: bracketLockIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .preloader-logo-img {
+      animation: logoMaskReveal 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+        logoFloatBreath 2.6s ease-in-out 0.85s infinite;
+      will-change: transform, clip-path, opacity;
+    }
+
+    .preloader-glint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.78) 50%,
+        transparent 100%
+      );
+      width: 48%;
+      opacity: 0;
+      animation: logoGlintSweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
@@ -560,7 +722,70 @@
     }
   </style>
 </head>
-<body class="bg-white text-neutral-900 font-sans antialiased selection:bg-neutral-950 selection:text-white">
+<body class="is-loading bg-white text-neutral-900 font-sans antialiased selection:bg-neutral-950 selection:text-white">
+
+  <!-- ==================== ANIMATED LOGO LOADING SCREEN ==================== -->
+  <div id="preloader" role="status" aria-live="polite" aria-label="Loading Saimond James M. Lin Portfolio">
+    <!-- Split Architectural Curtains -->
+    <div id="preloader-curtain-top" class="preloader-curtain" aria-hidden="true"></div>
+    <div id="preloader-curtain-bottom" class="preloader-curtain" aria-hidden="true"></div>
+
+    <!-- Top Corner Metadata + Skip -->
+    <div id="preloader-meta-top" class="top-0 px-6 md:px-12 py-6 flex items-center justify-between">
+      <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+        PORTFOLIO // 2026 EDITION
+      </span>
+      <button
+        type="button"
+        onclick="skipPreloader()"
+        class="font-mono text-[10px] uppercase tracking-widest text-neutral-500 hover:text-neutral-950 border border-neutral-200 hover:border-neutral-950 bg-white px-2.5 py-1 transition-colors rounded-none"
+      >
+        Skip [ESC]
+      </button>
+    </div>
+
+    <!-- Center Animated Brand Logo Stage -->
+    <div id="preloader-stage" class="flex flex-col items-center px-6">
+      <div class="preloader-frame relative px-10 py-8 sm:px-14 sm:py-10 bg-white/85 backdrop-blur-sm">
+        <!-- 4 Architectural Corner Brackets -->
+        <span class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-neutral-950" aria-hidden="true"></span>
+        <span class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-neutral-950" aria-hidden="true"></span>
+        <span class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-neutral-950" aria-hidden="true"></span>
+        <span class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-neutral-950" aria-hidden="true"></span>
+
+        <!-- Animated Logo with Light-Sweep Glint -->
+        <div class="relative overflow-hidden">
+          <img
+            src="resources/logo/saimond-lin-logo.png"
+            alt="Saimond Lin Official Logo"
+            class="preloader-logo-img w-44 sm:w-56 md:w-64 h-auto object-contain select-none"
+          />
+          <div class="preloader-glint" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Hairline Progress Rail & Live Counter -->
+      <div class="w-56 sm:w-64 mt-7 space-y-2.5">
+        <div class="w-full h-[2px] bg-neutral-200 overflow-hidden">
+          <div
+            id="preloader-bar"
+            class="h-full bg-neutral-950 transition-all duration-100 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+          <span id="preloader-status" class="text-neutral-400">INITIALIZING</span>
+          <span id="preloader-percent" class="text-neutral-950 font-semibold">00%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Corner Metadata -->
+    <div id="preloader-meta-bottom" class="bottom-0 px-6 md:px-12 py-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+      <span>TPM · IT PM · BSCS</span>
+      <span>URS MORONG · PH</span>
+    </div>
+  </div>
 
   <!-- Top Hairline Reading Progress Bar & Section Jump Sweep -->
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -572,12 +797,17 @@
     class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm py-6 transition-all duration-300 border-b border-transparent"
   >
     <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between gap-4">
-      <!-- Two-Tone Brand Wordmark -->
+      <!-- Brand Logo Mark + Two-Tone Wordmark -->
       <a
         href="#top"
-        class="font-display text-sm sm:text-base font-bold tracking-tight uppercase text-neutral-950 hover:opacity-80 transition-opacity whitespace-nowrap"
+        class="inline-flex items-center gap-2.5 font-display text-sm sm:text-base font-bold tracking-tight uppercase text-neutral-950 hover:opacity-80 transition-opacity whitespace-nowrap group"
       >
-        SAIMOND JAMES <span class="text-neutral-400 font-medium">M. LIN</span>
+        <img
+          src="resources/logo/saimond-lin-mark.png"
+          alt="Saimond Lin logo mark"
+          class="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-300 group-hover:scale-105"
+        />
+        <span>SAIMOND JAMES <span class="text-neutral-400 font-medium">M. LIN</span></span>
       </a>
 
       <!-- Desktop Navigation -->
@@ -1349,9 +1579,16 @@
     <div class="max-w-7xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
         <div class="md:col-span-6 space-y-3">
-          <p class="font-display text-xl font-bold uppercase tracking-tight">
-            SAIMOND JAMES <span class="text-neutral-500">M. LIN</span>
-          </p>
+          <div class="flex items-center gap-3">
+            <img
+              src="resources/logo/saimond-lin-mark.png"
+              alt="Saimond Lin logo mark"
+              class="w-8 h-8 object-contain brightness-0 invert"
+            />
+            <p class="font-display text-xl font-bold uppercase tracking-tight">
+              SAIMOND JAMES <span class="text-neutral-500">M. LIN</span>
+            </p>
+          </div>
           <p class="text-sm text-neutral-400 font-light max-w-md leading-relaxed">
             Technical Project Manager &amp; 4th-Year B.S. Computer Science Student at University of Rizal System – Morong Campus. 31 verified credentials across executive governance, technical operations, and institutional delivery.
           </p>

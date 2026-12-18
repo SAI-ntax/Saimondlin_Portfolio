@@ -1207,8 +1207,8 @@
     }
   });
 
-  // Show welcome guided-cursor prompt smoothly after page load
-  function scheduleWelcomePrompt() {
+  // Show welcome guided-cursor prompt smoothly after preloader finishes
+  function scheduleWelcomePrompt(delayMs) {
     let dismissed = false;
     try {
       dismissed = sessionStorage.getItem(TOUR_PROMPT_KEY) === "true";
@@ -1225,7 +1225,7 @@
         promptEl.classList.add("dock-enter");
         syncUtilityBarMobileVisibility();
       }
-    }, 1100);
+    }, typeof delayMs === "number" ? delayMs : 1100);
   }
 
   // =========================================================================
@@ -1335,9 +1335,111 @@
     });
   }
 
+  // =========================================================================
+  // 5. ANIMATED LOGO PRELOADER & SPLIT-CURTAIN PAGE TRANSITION
+  // =========================================================================
+  function initPreloader() {
+    const preloader = document.getElementById("preloader");
+    const barEl = document.getElementById("preloader-bar");
+    const pctEl = document.getElementById("preloader-percent");
+    const statusEl = document.getElementById("preloader-status");
+
+    if (!preloader) {
+      document.body.classList.remove("is-loading");
+      scheduleWelcomePrompt(1100);
+      return;
+    }
+
+    let finished = false;
+    let rafId = null;
+
+    function finishPreloader(immediate) {
+      if (finished) return;
+      finished = true;
+      if (rafId) cancelAnimationFrame(rafId);
+
+      if (barEl) barEl.style.width = "100%";
+      if (pctEl) pctEl.textContent = "100%";
+      if (statusEl) statusEl.textContent = "READY // ENTERING";
+
+      const exitDelay = immediate || prefersReducedMotion ? 0 : 180;
+      setTimeout(() => {
+        preloader.classList.add("is-exiting");
+
+        // Release body lock & fire Hero staggered entrance right as curtains part
+        setTimeout(() => {
+          document.body.classList.remove("is-loading");
+        }, immediate || prefersReducedMotion ? 0 : 240);
+
+        // Remove preloader completely after split-curtain completes
+        setTimeout(() => {
+          preloader.classList.add("is-gone");
+          scheduleWelcomePrompt(950);
+        }, immediate || prefersReducedMotion ? 80 : 920);
+      }, exitDelay);
+    }
+
+    window.skipPreloader = function () {
+      finishPreloader(true);
+    };
+
+    // Allow Escape key to skip preloader cleanly
+    document.addEventListener("keydown", function onPreloaderEsc(e) {
+      if (finished) {
+        document.removeEventListener("keydown", onPreloaderEsc);
+        return;
+      }
+      if (e.key === "Escape") {
+        finishPreloader(true);
+        document.removeEventListener("keydown", onPreloaderEsc);
+      }
+    });
+
+    if (prefersReducedMotion) {
+      setTimeout(() => finishPreloader(true), 220);
+      return;
+    }
+
+    // Smooth ~1.85s progress timeline synced with logo reveal & glint
+    const duration = 1850;
+    const startTime = performance.now();
+    let pageLoaded = document.readyState === "complete";
+    window.addEventListener("load", () => {
+      pageLoaded = true;
+    });
+
+    function tick(now) {
+      if (finished) return;
+      const elapsed = now - startTime;
+      const rawProgress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - rawProgress, 2.4);
+      const pct = Math.min(100, Math.round(eased * 100));
+
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
+      if (statusEl) {
+        if (pct < 36) statusEl.textContent = "INITIALIZING PORTFOLIO";
+        else if (pct < 74) statusEl.textContent = "VERIFYING 31 CREDENTIALS";
+        else if (pct < 99) statusEl.textContent = "PREPARING INTERFACE";
+        else statusEl.textContent = "READY // ENTERING";
+      }
+
+      if (rawProgress >= 1 && (pageLoaded || elapsed >= 2800)) {
+        finishPreloader(false);
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+
+    // Hard failsafe so preloader can never hang
+    setTimeout(() => finishPreloader(false), 3400);
+  }
+
   // -------------------- BOOTSTRAP --------------------
   updateAudioUi();
   initCursorDetection();
   initTransitionChoreography();
-  scheduleWelcomePrompt();
+  initPreloader();
 })();

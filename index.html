@@ -67,11 +67,11 @@
       overflow-x: hidden;
     }
 
-    /* Crisp Swiss architectural transitions */
+    /* ==================== SWISS ARCHITECTURAL TRANSITION SYSTEM ==================== */
     @keyframes fadeInUp {
       from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(18px);
       }
       to {
         opacity: 1;
@@ -79,16 +79,225 @@
       }
     }
 
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes archiveItemIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes modalSlideFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes modalSlideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes navSweep {
+      0% {
+        transform: scaleX(0);
+        transform-origin: left;
+        opacity: 1;
+      }
+      55% {
+        transform: scaleX(1);
+        transform-origin: left;
+        opacity: 1;
+      }
+      100% {
+        transform: scaleX(0);
+        transform-origin: right;
+        opacity: 0;
+      }
+    }
+
+    /* Top Hairline Reading Progress Bar */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #0a0a0a;
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 9990;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Section-Jump Sweep Bar */
+    #nav-sweep-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #0a0a0a;
+      transform: scaleX(0);
+      opacity: 0;
+      z-index: 9991;
+      pointer-events: none;
+    }
+
+    #nav-sweep-bar.is-sweeping {
+      animation: navSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hero Staggered Entrance */
+    .hero-stagger {
+      opacity: 0;
+      animation: heroReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--hero-delay, 0ms);
+    }
+
+    /* Scroll Reveal for Sections */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(22px);
+      transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.in-view {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Staggered Card Cascade inside Revealed Sections */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+      transition-delay: var(--stagger-delay, 0ms), var(--stagger-delay, 0ms), 0ms, 0ms;
+    }
+
+    .stagger-item.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-item.is-shown:hover {
+      transition-delay: 0ms !important;
+    }
+
+    /* Hairline Heading Accent Rule Draw Effect */
+    .rule-draw {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+    }
+
+    .reveal.in-view .rule-draw {
+      transform: scaleX(1);
+    }
+
+    /* Archive Filter & View Switch Stagger Entrance */
+    .archive-enter {
+      opacity: 0;
+      animation: archiveItemIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--enter-delay, 0ms);
+    }
+
+    /* Animated Left-to-Right Underline on Nav Links */
+    .nav-link {
+      position: relative;
+      border-bottom: none !important;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: #0a0a0a;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Smooth Modal Backdrop & Panel Transitions */
+    .swiss-modal {
+      opacity: 0;
+      transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .swiss-modal.is-open {
+      opacity: 1;
+    }
+
+    .swiss-modal .swiss-modal-panel {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .swiss-modal.is-open .swiss-modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-swap-next {
+      animation: modalSlideFromRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-swap-prev {
+      animation: modalSlideFromLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Section Arrival Subtle Flash Cue */
+    @keyframes sectionPulseCue {
+      0% {
+        box-shadow: inset 0 2px 0 0 #0a0a0a;
+      }
+      100% {
+        box-shadow: inset 0 2px 0 0 transparent;
+      }
+    }
+
+    .section-arrived {
+      animation: sectionPulseCue 0.9s ease-out;
     }
 
     /* Subtle hairline architectural grid only for the hero top-right framing */
@@ -103,6 +312,13 @@
       position: relative;
       --mx: 50%;
       --my: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .cursor-detect-card:hover {
+      transform: translateY(-3px);
     }
 
     .cursor-detect-card::after {
@@ -331,14 +547,24 @@
         transition-duration: 0.001ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal {
-        opacity: 1;
-        transform: none;
+      .reveal,
+      .hero-stagger,
+      .stagger-item,
+      .archive-enter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .rule-draw {
+        transform: scaleX(1) !important;
       }
     }
   </style>
 </head>
 <body class="bg-white text-neutral-900 font-sans antialiased selection:bg-neutral-950 selection:text-white">
+
+  <!-- Top Hairline Reading Progress Bar & Section Jump Sweep -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+  <div id="nav-sweep-bar" aria-hidden="true"></div>
 
   <!-- ==================== FIXED SWISS EDITORIAL HEADER ==================== -->
   <header
@@ -1170,10 +1396,10 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-title"
-    class="fixed inset-0 z-[100] bg-neutral-950/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 overflow-y-auto"
+    class="swiss-modal fixed inset-0 z-[100] bg-neutral-950/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 overflow-y-auto"
     onclick="if (event.target === this) closeDetailModal()"
   >
-    <div class="bg-white border border-neutral-300 w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl my-auto">
+    <div class="swiss-modal-panel bg-white border border-neutral-300 w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl my-auto">
       <!-- Modal Top Bar -->
       <div class="px-5 sm:px-6 py-4 border-b border-neutral-200 bg-neutral-50 flex items-center justify-between gap-4 flex-shrink-0">
         <div class="flex items-center gap-3 min-w-0">
@@ -1212,7 +1438,7 @@
       </div>
 
       <!-- Modal Split Body -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 overflow-y-auto flex-1">
+      <div id="detail-modal-body" class="grid grid-cols-1 lg:grid-cols-12 overflow-y-auto flex-1">
         <!-- Left: Uncropped Full Certificate / Visual Plate -->
         <div class="lg:col-span-7 bg-neutral-100 border-b lg:border-b-0 lg:border-r border-neutral-200 p-4 sm:p-6 flex flex-col justify-between">
           <div class="relative flex-1 flex items-center justify-center min-h-[260px] sm:min-h-[380px]">
@@ -1284,25 +1510,27 @@
   <!-- ==================== FULLSCREEN ZOOM LIGHTBOX (FOR UNCROPPED QR SCANNING) ==================== -->
   <div
     id="fullscreen-lightbox"
-    class="fixed inset-0 z-[120] bg-neutral-950/95 hidden flex-col items-center justify-center p-4 sm:p-8"
+    class="swiss-modal fixed inset-0 z-[120] bg-neutral-950/95 hidden flex-col items-center justify-center p-4 sm:p-8"
     onclick="if (event.target === this) closeFullscreenImage()"
   >
-    <div class="w-full max-w-6xl flex items-center justify-between text-white mb-4">
-      <p id="fullscreen-caption" class="font-mono text-xs uppercase tracking-widest text-neutral-300 truncate pr-4"></p>
-      <button
-        type="button"
-        onclick="closeFullscreenImage()"
-        class="font-mono text-xs uppercase tracking-widest border border-neutral-700 px-3.5 py-2 hover:bg-white hover:text-neutral-950 transition-colors rounded-none"
-      >
-        Close [ESC]
-      </button>
+    <div class="swiss-modal-panel w-full max-w-6xl flex flex-col items-center">
+      <div class="w-full flex items-center justify-between text-white mb-4">
+        <p id="fullscreen-caption" class="font-mono text-xs uppercase tracking-widest text-neutral-300 truncate pr-4"></p>
+        <button
+          type="button"
+          onclick="closeFullscreenImage()"
+          class="font-mono text-xs uppercase tracking-widest border border-neutral-700 px-3.5 py-2 hover:bg-white hover:text-neutral-950 transition-colors rounded-none"
+        >
+          Close [ESC]
+        </button>
+      </div>
+      <img
+        id="fullscreen-img"
+        src=""
+        alt="Full resolution certificate view"
+        class="max-w-full max-h-[84vh] w-auto h-auto object-contain bg-white border border-neutral-700"
+      />
     </div>
-    <img
-      id="fullscreen-img"
-      src=""
-      alt="Full resolution certificate view"
-      class="max-w-full max-h-[84vh] w-auto h-auto object-contain bg-white border border-neutral-700"
-    />
   </div>
 
   <!-- ==================== 4K VIDEO THEATER MODAL ==================== -->
@@ -1311,10 +1539,10 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="video-modal-title"
-    class="fixed inset-0 z-[115] bg-neutral-950/92 hidden items-center justify-center p-4 sm:p-8"
+    class="swiss-modal fixed inset-0 z-[115] bg-neutral-950/92 hidden items-center justify-center p-4 sm:p-8"
     onclick="if (event.target === this) closeVideoModal()"
   >
-    <div class="w-full max-w-5xl bg-neutral-950 border border-neutral-800 shadow-2xl overflow-hidden">
+    <div class="swiss-modal-panel w-full max-w-5xl bg-neutral-950 border border-neutral-800 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-neutral-800 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <p class="font-mono text-[10px] uppercase tracking-widest text-neutral-400">PROJECT DELIVERABLE // LOCAL 4K ATTACHMENT</p>
@@ -1357,10 +1585,10 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="cv-modal-title"
-    class="fixed inset-0 z-[115] bg-neutral-950/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6"
+    class="swiss-modal fixed inset-0 z-[115] bg-neutral-950/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6"
     onclick="if (event.target === this) closeCvModal()"
   >
-    <div class="w-full max-w-5xl h-[90vh] bg-white border border-neutral-300 flex flex-col overflow-hidden shadow-2xl">
+    <div class="swiss-modal-panel w-full max-w-5xl h-[90vh] bg-white border border-neutral-300 flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-neutral-200 bg-neutral-50 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p class="font-mono text-[10px] uppercase tracking-widest text-neutral-400">ATTACHMENT // CURRICULUM VITAE</p>

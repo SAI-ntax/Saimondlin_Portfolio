@@ -1061,6 +1061,7 @@
 
     if (sectionEl) {
       sectionEl.classList.add("in-view");
+      sectionEl.querySelectorAll(".stagger-item").forEach((el) => el.classList.add("is-shown"));
       sectionEl.scrollIntoView({
         behavior: prefersReducedMotion ? "auto" : "smooth",
         block: index === 0 ? "start" : "center"
@@ -1227,8 +1228,116 @@
     }, 1100);
   }
 
+  // =========================================================================
+  // 4. SWISS TRANSITION CHOREOGRAPHY (PROGRESS BAR, STAGGER REVEALS, SWEEP)
+  // =========================================================================
+  function initTransitionChoreography() {
+    // 1. Top hairline reading progress bar
+    const progressBar = document.getElementById("scroll-progress-bar");
+    if (progressBar) {
+      let ticking = false;
+      const updateProgress = () => {
+        ticking = false;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      };
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateProgress);
+          }
+        },
+        { passive: true }
+      );
+      updateProgress();
+    }
+
+    // 2. Hero staggered entrance cascade
+    const heroInner = document.querySelector("#top > .max-w-7xl");
+    if (heroInner && !prefersReducedMotion) {
+      Array.from(heroInner.children).forEach((child, idx) => {
+        child.style.setProperty("--hero-delay", `${idx * 95}ms`);
+        child.classList.add("hero-stagger");
+      });
+    }
+
+    // 3. Hairline heading rule draw animation
+    document.querySelectorAll("section .w-10.bg-neutral-950").forEach((rule) => {
+      rule.classList.add("rule-draw");
+    });
+
+    // 4. Cascading staggered card reveals across all major grids
+    const staggerGroups = [
+      "#snapshot-grid > div",
+      "#delivery-principles > div",
+      "#capability-matrix > div",
+      "#featured-projects-list > article",
+      "#program-clusters-grid > div",
+      "#leadership-timeline article",
+      "#badges-grid > button",
+      "#industry-certs-grid > article",
+      "#honors-grid > div",
+      "#attachments .grid > div"
+    ];
+
+    const allStaggerEls = [];
+    staggerGroups.forEach((selector) => {
+      document.querySelectorAll(selector).forEach((el, idx) => {
+        el.style.setProperty("--stagger-delay", `${Math.min(idx * 65, 390)}ms`);
+        el.classList.add("stagger-item");
+        allStaggerEls.push(el);
+      });
+    });
+
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const staggerObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-shown");
+              staggerObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+      allStaggerEls.forEach((el) => staggerObserver.observe(el));
+    } else {
+      allStaggerEls.forEach((el) => el.classList.add("is-shown"));
+    }
+
+    // 5. Section-jump architectural sweep bar + arrival cue
+    const sweepBar = document.getElementById("nav-sweep-bar");
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href^='#']");
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const targetSection = document.querySelector(hash);
+      if (!targetSection) return;
+
+      if (sweepBar && !prefersReducedMotion) {
+        sweepBar.classList.remove("is-sweeping");
+        void sweepBar.offsetWidth;
+        sweepBar.classList.add("is-sweeping");
+      }
+
+      targetSection.classList.add("in-view");
+      targetSection.querySelectorAll(".stagger-item").forEach((el) => el.classList.add("is-shown"));
+      if (!prefersReducedMotion) {
+        targetSection.classList.remove("section-arrived");
+        void targetSection.offsetWidth;
+        targetSection.classList.add("section-arrived");
+      }
+    });
+  }
+
   // -------------------- BOOTSTRAP --------------------
   updateAudioUi();
   initCursorDetection();
+  initTransitionChoreography();
   scheduleWelcomePrompt();
 })();

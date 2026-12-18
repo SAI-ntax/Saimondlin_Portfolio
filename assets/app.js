@@ -575,7 +575,7 @@
 
     if (state.view === "table") {
       container.innerHTML = `
-        <div class="bg-white border border-neutral-200 overflow-x-auto">
+        <div class="bg-white border border-neutral-200 overflow-x-auto archive-enter">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-neutral-200 bg-neutral-50 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
@@ -590,8 +590,12 @@
             <tbody class="divide-y divide-neutral-100 text-sm">
               ${list
                 .map(
-                  (c) => `
-                  <tr onclick="openDetailById('${escapeHtml(c.id)}', 'filteredActivity')" class="hover:bg-neutral-50 transition-colors cursor-pointer group">
+                  (c, idx) => `
+                  <tr
+                    onclick="openDetailById('${escapeHtml(c.id)}', 'filteredActivity')"
+                    style="--enter-delay:${Math.min(idx * 25, 280)}ms"
+                    class="archive-enter hover:bg-neutral-50 transition-colors cursor-pointer group"
+                  >
                     <td class="py-3.5 px-4 font-mono text-xs font-semibold text-neutral-950 whitespace-nowrap">${escapeHtml(c.id)}</td>
                     <td class="py-3.5 px-4">
                       <p class="font-display font-semibold text-neutral-950 group-hover:underline">${escapeHtml(c.title)}</p>
@@ -615,10 +619,11 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${list
           .map(
-            (c) => `
+            (c, idx) => `
             <article
               onclick="openDetailById('${escapeHtml(c.id)}', 'filteredActivity')"
-              class="group bg-white border border-neutral-200 hover:border-neutral-950 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col cursor-pointer"
+              style="--enter-delay:${Math.min(idx * 38, 340)}ms"
+              class="archive-enter group bg-white border border-neutral-200 hover:border-neutral-950 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col cursor-pointer"
             >
               <!-- Uncropped Certificate Plate -->
               <div class="bg-neutral-100 border-b border-neutral-200 p-3 relative">
@@ -950,6 +955,27 @@
     }
   }
 
+  // Smooth Swiss Modal Transition Helpers
+  function openSwissModal(el) {
+    if (!el) return;
+    el.classList.remove("hidden");
+    el.classList.add("flex");
+    void el.offsetWidth;
+    requestAnimationFrame(() => el.classList.add("is-open"));
+  }
+
+  function closeSwissModal(el, onClosed) {
+    if (!el) return;
+    el.classList.remove("is-open");
+    setTimeout(() => {
+      if (!el.classList.contains("is-open")) {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+        if (typeof onClosed === "function") onClosed();
+      }
+    }, 260);
+  }
+
   window.openDetailById = function (id, contextListType) {
     const item = ITEM_BY_ID.get(id);
     if (!item) return;
@@ -968,8 +994,7 @@
     populateDetailModal(item);
 
     const modal = document.getElementById("detail-modal");
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
+    openSwissModal(modal);
     document.body.style.overflow = "hidden";
     if (window.PortfolioAudio) window.PortfolioAudio.modalOpen();
   };
@@ -979,13 +1004,21 @@
     state.activeModalIndex =
       (state.activeModalIndex + delta + state.activeModalList.length) % state.activeModalList.length;
     populateDetailModal(state.activeModalList[state.activeModalIndex]);
+
+    const bodyEl = document.getElementById("detail-modal-body");
+    if (bodyEl) {
+      const cls = delta >= 0 ? "modal-swap-next" : "modal-swap-prev";
+      bodyEl.classList.remove("modal-swap-next", "modal-swap-prev");
+      void bodyEl.offsetWidth;
+      bodyEl.classList.add(cls);
+    }
   };
 
   window.closeDetailModal = function () {
     const modal = document.getElementById("detail-modal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    document.body.style.overflow = "";
+    closeSwissModal(modal, () => {
+      document.body.style.overflow = "";
+    });
     if (window.PortfolioAudio) window.PortfolioAudio.modalClose();
   };
 
@@ -994,14 +1027,12 @@
     const lb = document.getElementById("fullscreen-lightbox");
     document.getElementById("fullscreen-img").src = src;
     document.getElementById("fullscreen-caption").textContent = caption || "";
-    lb.classList.remove("hidden");
-    lb.classList.add("flex");
+    openSwissModal(lb);
   };
 
   window.closeFullscreenImage = function () {
     const lb = document.getElementById("fullscreen-lightbox");
-    lb.classList.add("hidden");
-    lb.classList.remove("flex");
+    closeSwissModal(lb);
   };
 
   window.openProjectVideo = function (projId) {
@@ -1029,8 +1060,7 @@
       extEl.classList.add("hidden");
     }
 
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
+    openSwissModal(modal);
     document.body.style.overflow = "hidden";
     if (window.PortfolioAudio) {
       if (typeof window.PortfolioAudio.pauseLofi === "function") {
@@ -1044,13 +1074,13 @@
     const modal = document.getElementById("video-modal");
     const player = document.getElementById("video-player");
     player.pause();
-    player.removeAttribute("src");
-    player.load();
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    if (document.getElementById("detail-modal").classList.contains("hidden")) {
-      document.body.style.overflow = "";
-    }
+    closeSwissModal(modal, () => {
+      player.removeAttribute("src");
+      player.load();
+      if (document.getElementById("detail-modal").classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
+    });
     if (window.PortfolioAudio) window.PortfolioAudio.modalClose();
   };
 
@@ -1061,17 +1091,16 @@
       const ver = DATA.profile.cvVersion ? `?v=${encodeURIComponent(DATA.profile.cvVersion)}` : "";
       iframe.src = encodeAssetPath(DATA.profile.cvPath) + ver;
     }
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
+    openSwissModal(modal);
     document.body.style.overflow = "hidden";
     if (window.PortfolioAudio) window.PortfolioAudio.modalOpen();
   };
 
   window.closeCvModal = function () {
     const modal = document.getElementById("cv-modal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    document.body.style.overflow = "";
+    closeSwissModal(modal, () => {
+      document.body.style.overflow = "";
+    });
     if (window.PortfolioAudio) window.PortfolioAudio.modalClose();
   };
 
@@ -1218,10 +1247,9 @@
               const id = entry.target.id;
               navLinks.forEach((l) => {
                 const isActive = l.dataset.nav === id;
+                l.classList.toggle("is-active", isActive);
                 l.classList.toggle("text-neutral-950", isActive);
-                l.classList.toggle("border-neutral-950", isActive);
                 l.classList.toggle("text-neutral-500", !isActive);
-                l.classList.toggle("border-transparent", !isActive);
               });
             }
           });

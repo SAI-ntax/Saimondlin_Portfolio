@@ -777,38 +777,30 @@
     {
       sectionId: "top",
       targetSelector: "#top h1",
-      eyebrow: "STOP 01 // INTRODUCTION",
-      title: "Welcome to Saimond James M. Lin's Portfolio",
-      desc: "Technical Project Manager, IT Project Coordinator & 4th-year B.S. Computer Science student at URS Morong—backed by 31 verified certificates across 3 consecutive academic years.",
-      cursorTag: "START HERE",
+      title: "01 // WELCOME",
+      desc: "Hey there! Welcome to my portfolio — I'm Saimond Lin, a 4th-year CS student and aspiring Technical Project Manager. Follow my cursor and I'll walk you through my work!",
       actionLabel: null
     },
     {
       sectionId: "overview",
       targetSelector: "#overview table",
-      eyebrow: "STOP 02 // EXECUTIVE SNAPSHOT",
-      title: "Recruiter Brief & 3-Year Master Index",
-      desc: "A rapid executive overview of target PM roles, DOST-ASTI & DICT stakeholder experience, and the verified Academic Year certificate matrix (25 university + 6 industry = 31 total; 17 QR-verified).",
-      cursorTag: "MASTER INDEX",
+      title: "02 // MY 3-YEAR SNAPSHOT",
+      desc: "Right here is my recruiter quick brief and 3-year credential index — 31 verified certificates in total (25 university + 6 industry), with 17 QR-verified credentials.",
       actionLabel: null
     },
     {
       sectionId: "about",
       targetSelector: "#capability-matrix",
-      eyebrow: "STOP 03 // COMPETENCY MATRIX",
-      title: "Delivery Approach & 6-Pillar Matrix",
-      desc: "Combines structured project management (scope, budgeting, QA, risk escalation) with full-stack CS engineering (PHP, Python, SQL, NFC) and live technical production.",
-      cursorTag: "CAPABILITIES",
+      title: "03 // HOW I WORK & MY STACK",
+      desc: "This is my delivery approach and 6-pillar matrix. I bridge IT project management and systems analysis with hands-on PHP, Python, SQL, Agile SDLC, and UI/UX work.",
       actionLabel: null
     },
     {
       sectionId: "projects",
       targetSelector: "#featured-projects-list > article:first-child",
-      eyebrow: "STOP 04 // FEATURED PROJECTS (PART III)",
-      title: "Virtual Museum 4K, AACCUP QA & COSMOS",
-      desc: "Inspect dual-track project delivery for the 2026 URS Morong Student Research Congress (Virtual Museum + 4K teaser video), AACCUP Level IV Phase II Accreditation (CERT-COSACCRE25001), and the COSMOS NFC platform.",
-      cursorTag: "CASE STUDIES",
-      actionLabel: "Play 4K Virtual Museum Teaser ▶",
+      title: "04 // FEATURED PROJECTS",
+      desc: "Check out my flagship projects! I led both the Virtual Museum web team and teaser video crew, owned QA for AACCUP accreditation, and led COSMOS to a 4.89/5.0 UTAUT rating.",
+      actionLabel: "▶ Watch Virtual Museum Teaser",
       onAction: () => {
         pauseTourForUserAction();
         if (typeof window.openProjectVideo === "function") {
@@ -819,11 +811,9 @@
     {
       sectionId: "clusters",
       targetSelector: "#program-clusters-grid",
-      eyebrow: "STOP 05 // MULTI-CERT STORY TRACKS",
-      title: "Flagship Program Clusters",
-      desc: "Follow Saimond's multi-certificate progression across College of Science Week 2026 (5 certs), the 2-year CS E-Games Leadership Track (Committee → Chair), and CS Hackathon 2025.",
-      cursorTag: "GROWTH TRACKS",
-      actionLabel: "Inspect COS Week Co-Chair (CERT-11) →",
+      title: "05 // HOW MY LEADERSHIP GREW",
+      desc: "Look at these three program clusters — like how I started on the CS E-Games organizing committee in 2024 and grew into chairing it in 2025 and 2026. Click any badge to inspect!",
+      actionLabel: "Inspect COS Week Co-Chair Cert →",
       onAction: () => {
         pauseTourForUserAction();
         if (typeof window.openDetailById === "function") {
@@ -834,10 +824,8 @@
     {
       sectionId: "leadership",
       targetSelector: "#leadership-timeline article",
-      eyebrow: "STOP 06 // PART I — 6 CERTIFICATES",
-      title: "Student Leadership Trajectory",
-      desc: "Concurrent A.Y. 2025–2026 executive roles across COSSB (PR Director), SRO (VP External Affairs), and TIPA (Business Manager), building on A.Y. 2024–2025 governance and media roles.",
-      cursorTag: "LEADERSHIP (6)",
+      title: "06 // EXECUTIVE LEADERSHIP",
+      desc: "Here's my student leadership timeline! In A.Y. 2025–2026 I held three concurrent executive roles across COSSB, SRO, and TIPA — coordinating directly with DOST-ASTI and DICT.",
       actionLabel: "Inspect Executive Cert (CERT-01) →",
       onAction: () => {
         pauseTourForUserAction();
@@ -849,11 +837,9 @@
     {
       sectionId: "archive",
       targetSelector: "#filter-year-group",
-      eyebrow: "STOP 07 // PART II — 17 CERTIFICATES",
-      title: "Interactive Events & Committee Archive",
-      desc: "Filter all 17 event, chairing, technical, finance, and safety certificates by Academic Year, PM Role Type, QR-Verified status, or switch between Archival Grid and Index Table views.",
-      cursorTag: "TRY FILTERS",
-      actionLabel: "Toggle QR-Verified Filter Demo",
+      title: "07 // ALL 17 EVENT CERTS",
+      desc: "All 17 of my event and committee certificates live right here! Try filtering by Academic Year, PM Role, or QR-Verified status — or switch to the Index Table view.",
+      actionLabel: "Try QR-Verified Filter",
       onAction: () => {
         pauseTourForUserAction();
         const toggle = document.getElementById("qr-only-toggle");
@@ -866,11 +852,9 @@
     {
       sectionId: "certifications",
       targetSelector: "#badges-grid",
-      eyebrow: "STOP 08 // INDUSTRY CREDENTIALS",
-      title: "6 Industry Certs & 4 Digital Badges",
-      desc: "Verified technical credentials from DOST-ASTI, Google Data Analytics, and Cisco Networking Academy—plus DICT and DataCamp scholarships. Click any badge to open its full certificate.",
-      cursorTag: "BADGES & CERTS",
-      actionLabel: "Inspect Google Data Analytics Cert →",
+      title: "08 // INDUSTRY CERTS & BADGES",
+      desc: "Here are my 6 industry credentials from DOST-ASTI, Google, and Cisco alongside my 4 official badges. Click any badge or card to view the full uncropped scan!",
+      actionLabel: "Open Google Data Analytics Cert →",
       onAction: () => {
         pauseTourForUserAction();
         if (typeof window.openDetailById === "function") {
@@ -881,11 +865,9 @@
     {
       sectionId: "attachments",
       targetSelector: "#attachments .grid",
-      eyebrow: "STOP 09 // DIRECT ATTACHMENTS VAULT",
-      title: "Documents, 4K Video & System Visuals",
-      desc: "One-click access to Saimond's updated 2-page Curriculum Vitae PDF, Virtual Museum teaser video, published AACCUP accreditation video, and COSMOS Platform UI.",
-      cursorTag: "MEDIA VAULT",
-      actionLabel: "Preview Curriculum Vitae (PDF) →",
+      title: "09 // DIRECT ATTACHMENTS VAULT",
+      desc: "Need quick access to my files? Grab my updated 2-page CV PDF, play our Virtual Museum teaser, watch the AACCUP output video, or inspect the COSMOS UI right here.",
+      actionLabel: "Preview My Updated CV (PDF) →",
       onAction: () => {
         pauseTourForUserAction();
         if (typeof window.openCvModal === "function") {
@@ -896,11 +878,9 @@
     {
       sectionId: "contact",
       targetSelector: "#contact-form",
-      eyebrow: "STOP 10 // TOUR COMPLETE",
-      title: "Contact Desk & Direct Inquiry",
-      desc: "You've explored the entire portfolio! Reach out directly via email, LinkedIn, GitHub, or the inquiry form right here—or restart the guided cursor anytime from the bottom-right bar.",
-      cursorTag: "REACH OUT",
-      actionLabel: "Copy Direct Email (saimondlin8@gmail.com)",
+      title: "10 // THANKS FOR TOURING!",
+      desc: "That's the whole site! Thanks for walking through my portfolio with me. Send me a message here, copy my email, or explore freely — and feel free to turn on LO-FI beats below!",
+      actionLabel: "Copy My Email (saimondlin8@gmail.com)",
       onAction: () => {
         if (typeof window.copyEmail === "function") {
           window.copyEmail();
@@ -914,6 +894,7 @@
     stepIndex: 0,
     autoplay: true,
     timer: null,
+    typingTimer: null,
     highlightedEl: null,
     repositionTimer: null
   };
@@ -921,15 +902,12 @@
   function syncUtilityBarMobileVisibility() {
     const bar = document.getElementById("floating-utility-bar");
     const promptEl = document.getElementById("tour-prompt-toast");
-    const dockEl = document.getElementById("tour-control-dock");
     if (!bar) return;
 
     const isNarrow = window.innerWidth < 860;
-    const dockVisible =
-      (promptEl && !promptEl.classList.contains("hidden")) ||
-      (dockEl && !dockEl.classList.contains("hidden"));
+    const promptVisible = Boolean(promptEl && !promptEl.classList.contains("hidden"));
 
-    if (isNarrow && dockVisible) {
+    if (isNarrow && promptVisible) {
       bar.style.transform = "translateY(120px)";
       bar.style.opacity = "0";
       bar.style.pointerEvents = "none";
@@ -947,31 +925,94 @@
     }
   }
 
-  function moveGuideCursorToElement(el, tagText) {
-    const guide = document.getElementById("guide-cursor");
-    const tagEl = document.getElementById("guide-cursor-tag-text");
-    if (!guide || !el) return;
+  function stopTypingSpeech() {
+    if (tour.typingTimer) {
+      clearInterval(tour.typingTimer);
+      tour.typingTimer = null;
+    }
+  }
 
-    if (tagEl && tagText) {
-      tagEl.textContent = tagText;
+  function typeTourSpeech(fullText) {
+    stopTypingSpeech();
+    const descEl = document.getElementById("tour-step-desc");
+    const caretEl = document.getElementById("guide-typing-caret");
+    if (!descEl) return;
+
+    if (prefersReducedMotion) {
+      descEl.textContent = fullText;
+      if (caretEl) caretEl.classList.add("is-done");
+      return;
     }
 
+    descEl.textContent = "";
+    if (caretEl) caretEl.classList.remove("is-done");
+
+    let pos = 0;
+    tour.typingTimer = setInterval(() => {
+      pos += 2;
+      if (pos >= fullText.length) {
+        descEl.textContent = fullText;
+        stopTypingSpeech();
+        if (caretEl) caretEl.classList.add("is-done");
+      } else {
+        descEl.textContent = fullText.slice(0, pos);
+      }
+    }, 24);
+  }
+
+  function moveGuideCursorToElement(el) {
+    const guide = document.getElementById("guide-cursor");
+    const bubble = document.getElementById("guide-bubble");
+    if (!guide || !el) return;
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
     const rect = el.getBoundingClientRect();
-    // Aim neatly inside the upper-right / prominent focal zone of the element, clamped within viewport
-    const rawX = rect.left + Math.min(rect.width * 0.62, Math.max(48, rect.width - 60));
-    const rawY = rect.top + Math.min(rect.height * 0.35, 90);
-    const targetX = Math.max(24, Math.min(window.innerWidth - 170, rawX));
-    const targetY = Math.max(88, Math.min(window.innerHeight - 210, rawY));
+
+    let targetX;
+    let targetY;
+
+    if (vw < 640) {
+      // Mobile: keep cursor cleanly left-anchored so attached speech bubble fits 100% inside viewport
+      targetX = 14;
+      targetY = Math.max(82, Math.min(vh - 280, rect.top + 18));
+      guide.classList.remove("bubble-left");
+      guide.classList.toggle("bubble-above", targetY > vh - 260);
+    } else {
+      // Desktop/Tablet: glide right onto the focal element and flip bubble away from screen edges
+      const bubbleW = bubble ? bubble.offsetWidth || 340 : 340;
+      const bubbleH = bubble ? bubble.offsetHeight || 225 : 225;
+
+      const rawX = rect.left + Math.min(rect.width * 0.48, Math.max(40, rect.width - 80));
+      const rawY = rect.top + Math.min(rect.height * 0.3, 95);
+
+      targetX = Math.max(28, Math.min(vw - 44, rawX));
+      targetY = Math.max(88, Math.min(vh - 96, rawY));
+
+      const placeLeft = targetX + bubbleW + 40 > vw;
+      const placeAbove = targetY + bubbleH + 34 > vh;
+
+      // Ensure flipping left still leaves full room for bubble
+      if (placeLeft && targetX < bubbleW + 24) {
+        targetX = Math.min(vw - 36, bubbleW + 32);
+      }
+      if (placeAbove && targetY < bubbleH + 92) {
+        targetY = Math.max(92, Math.min(vh - bubbleH - 40, targetY));
+      }
+
+      guide.classList.toggle("bubble-left", placeLeft);
+      guide.classList.toggle("bubble-above", placeAbove);
+    }
 
     guide.classList.add("is-visible");
     guide.style.transform = `translate3d(${Math.round(targetX)}px, ${Math.round(targetY)}px, 0)`;
 
-    // Trigger arrival pulse click effect after glide lands
+    // Trigger crisp click pulse on arrival
     guide.classList.remove("is-clicking");
     setTimeout(() => {
       if (!tour.active) return;
       guide.classList.add("is-clicking");
-    }, 820);
+    }, 780);
   }
 
   function scheduleTourAutoplay() {
@@ -986,7 +1027,7 @@
       if (tour.active && tour.autoplay) {
         goToTourStep(tour.stepIndex + 1);
       }
-    }, 6200);
+    }, 7600);
   }
 
   function pauseTourForUserAction() {
@@ -1006,7 +1047,7 @@
     const nextBtn = document.getElementById("tour-next-btn");
 
     if (pauseBtn) {
-      pauseBtn.textContent = tour.autoplay ? "Pause" : "Resume Auto";
+      pauseBtn.textContent = tour.autoplay ? "Pause" : "Resume";
     }
     if (autoStatus) {
       autoStatus.textContent = tour.autoplay ? "AUTO" : "MANUAL";
@@ -1017,7 +1058,7 @@
     }
     if (nextBtn) {
       nextBtn.textContent =
-        tour.stepIndex >= TOUR_STEPS.length - 1 ? "Finish Tour ✓" : "Next Stop →";
+        tour.stepIndex >= TOUR_STEPS.length - 1 ? "Done ✓" : "Next →";
     }
   }
 
@@ -1032,13 +1073,11 @@
     const step = TOUR_STEPS[index];
     const isLast = index === TOUR_STEPS.length - 1;
 
-    // Update narration dock text & progress bar
+    // Update attached cursor speech bubble header & progress bar
     const num = String(index + 1).padStart(2, "0");
     const total = String(TOUR_STEPS.length).padStart(2, "0");
-    document.getElementById("tour-step-counter").textContent = `STEP ${num} / ${total}`;
-    document.getElementById("tour-step-eyebrow").textContent = step.eyebrow;
+    document.getElementById("tour-step-counter").textContent = `${num}/${total}`;
     document.getElementById("tour-step-title").textContent = step.title;
-    document.getElementById("tour-step-desc").textContent = step.desc;
     document.getElementById("tour-progress-bar").style.width = `${
       ((index + 1) / TOUR_STEPS.length) * 100
     }%`;
@@ -1054,6 +1093,7 @@
     }
 
     updateTourControlsUi();
+    typeTourSpeech(step.desc);
 
     // Locate target section & focal element
     const sectionEl = document.getElementById(step.sectionId);
@@ -1077,12 +1117,12 @@
     // Play arrival musical arpeggio
     playTourStepChord(isLast);
 
-    // Move autonomous guide cursor after scroll settles
+    // Glide cursor + attached speech bubble right onto the highlighted section
     if (tour.repositionTimer) clearTimeout(tour.repositionTimer);
     tour.repositionTimer = setTimeout(() => {
       if (!tour.active) return;
-      moveGuideCursorToElement(targetEl || sectionEl, step.cursorTag);
-    }, 480);
+      moveGuideCursorToElement(targetEl || sectionEl);
+    }, 460);
 
     scheduleTourAutoplay();
   }
@@ -1112,10 +1152,9 @@
     tour.active = true;
     tour.autoplay = true;
 
-    const dock = document.getElementById("tour-control-dock");
-    if (dock) {
-      dock.classList.remove("hidden");
-      dock.classList.add("dock-enter");
+    const bubble = document.getElementById("guide-bubble");
+    if (bubble) {
+      bubble.classList.remove("hidden");
     }
 
     syncUtilityBarMobileVisibility();
@@ -1125,6 +1164,7 @@
   window.stopGuidedTour = function () {
     tour.active = false;
     tour.autoplay = false;
+    stopTypingSpeech();
     if (tour.timer) {
       clearTimeout(tour.timer);
       tour.timer = null;
@@ -1137,12 +1177,12 @@
 
     const guide = document.getElementById("guide-cursor");
     if (guide) {
-      guide.classList.remove("is-visible", "is-clicking");
+      guide.classList.remove("is-visible", "is-clicking", "bubble-left", "bubble-above");
     }
 
-    const dock = document.getElementById("tour-control-dock");
-    if (dock) {
-      dock.classList.add("hidden");
+    const bubble = document.getElementById("guide-bubble");
+    if (bubble) {
+      bubble.classList.add("hidden");
     }
 
     playModalCloseChord();

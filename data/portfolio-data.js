@@ -4,8 +4,9 @@
 
 window.PORTFOLIO_DATA = {
   profile: {
-    firstName: "Saimond James",
-    lastName: "M. Lin",
+    firstName: "Saimond",
+    lastName: "Lin",
+    displayName: "Saimond Lin",
     fullName: "Saimond James M. Lin",
     targetRoles: [
       "Technical Project Manager (TPM)",

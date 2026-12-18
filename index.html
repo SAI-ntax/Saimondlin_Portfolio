@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Saimond James M. Lin — Technical Project Manager & Computer Science Portfolio</title>
+  <title>Saimond Lin — Technical Project Manager & Computer Science Portfolio</title>
   <meta
     name="description"
-    content="Technical Project Manager, IT Project Coordinator, and B.S. Computer Science portfolio of Saimond James M. Lin — featuring 25 verified university certificates, 6 industry credentials, institutional project case studies, and media deliverables."
+    content="Technical Project Manager, IT Project Coordinator, and B.S. Computer Science portfolio of Saimond Lin — featuring 25 verified university certificates, 6 industry credentials, institutional project case studies, and media deliverables."
   />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://saimondlin-portfolio.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://saimondlin-portfolio.vercel.app/" />
-  <meta property="og:title" content="Saimond James M. Lin — Technical Project Manager & Computer Science Portfolio" />
+  <meta property="og:title" content="Saimond Lin — Technical Project Manager & Computer Science Portfolio" />
   <meta
     property="og:description"
-    content="Portfolio of Saimond James M. Lin featuring 31 verified certificates, institutional project case studies, 4K teaser video, and CV."
+    content="Portfolio of Saimond Lin featuring 31 verified certificates, institutional project case studies, teaser video, and CV."
   />
 
-  <!-- Official Saimond Lin Brand Favicon -->
-  <link rel="icon" type="image/png" href="resources/logo/saimond-lin-mark.png" />
-  <link rel="apple-touch-icon" href="resources/logo/saimond-lin-mark.png" />
+  <!-- White-Outlined Dark-Mode-Ready Brand Favicon -->
+  <link rel="icon" type="image/png" href="resources/logo/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="resources/logo/favicon.png?v=2" />
 
   <!-- Typography: Space Grotesk (Display), Inter (Prose), JetBrains Mono (Technical Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -446,7 +446,7 @@
       animation: cursorRippleOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* ==================== AUTONOMOUS GUIDED CURSOR ASSISTANT ==================== */
+    /* ==================== AUTONOMOUS GUIDED CURSOR + ATTACHED SPEECH BUBBLE ==================== */
     #guide-cursor {
       position: fixed;
       top: 0;
@@ -455,12 +455,64 @@
       pointer-events: none;
       opacity: 0;
       transform: translate3d(50vw, 50vh, 0);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       will-change: transform, opacity;
     }
 
     #guide-cursor.is-visible {
       opacity: 1;
+    }
+
+    #guide-bubble {
+      position: absolute;
+      left: 26px;
+      top: 10px;
+      width: min(340px, calc(100vw - 32px));
+      pointer-events: auto;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top left;
+    }
+
+    #guide-cursor.bubble-left #guide-bubble {
+      left: auto;
+      right: 12px;
+      transform-origin: top right;
+    }
+
+    #guide-cursor.bubble-above #guide-bubble {
+      top: auto;
+      bottom: 22px;
+      transform-origin: bottom left;
+    }
+
+    #guide-cursor.bubble-left.bubble-above #guide-bubble {
+      transform-origin: bottom right;
+    }
+
+    @keyframes blinkCaret {
+      0%,
+      49% {
+        opacity: 1;
+      }
+      50%,
+      100% {
+        opacity: 0;
+      }
+    }
+
+    #guide-typing-caret {
+      display: inline-block;
+      width: 6px;
+      height: 12px;
+      background: #0a0a0a;
+      margin-left: 3px;
+      vertical-align: -1px;
+      animation: blinkCaret 0.85s steps(1, end) infinite;
+    }
+
+    #guide-typing-caret.is-done {
+      opacity: 0;
+      animation: none;
     }
 
     @keyframes guidePing {
@@ -725,7 +777,7 @@
 <body class="is-loading bg-white text-neutral-900 font-sans antialiased selection:bg-neutral-950 selection:text-white">
 
   <!-- ==================== ANIMATED LOGO LOADING SCREEN ==================== -->
-  <div id="preloader" role="status" aria-live="polite" aria-label="Loading Saimond James M. Lin Portfolio">
+  <div id="preloader" role="status" aria-live="polite" aria-label="Loading Saimond Lin Portfolio">
     <!-- Split Architectural Curtains -->
     <div id="preloader-curtain-top" class="preloader-curtain" aria-hidden="true"></div>
     <div id="preloader-curtain-bottom" class="preloader-curtain" aria-hidden="true"></div>
@@ -807,7 +859,7 @@
           alt="Saimond Lin logo mark"
           class="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-300 group-hover:scale-105"
         />
-        <span>SAIMOND JAMES <span class="text-neutral-400 font-medium">M. LIN</span></span>
+        <span>SAIMOND <span class="text-neutral-400 font-medium">LIN</span></span>
       </a>
 
       <!-- Desktop Navigation -->
@@ -902,8 +954,8 @@
 
       <!-- Monumental Two-Tone Display Headline -->
       <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold uppercase tracking-tight leading-[0.95] text-neutral-950 max-w-5xl">
-        SAIMOND JAMES
-        <span class="block text-neutral-400 mt-1">M. LIN</span>
+        SAIMOND
+        <span class="block text-neutral-400 mt-1">LIN</span>
       </h1>
 
       <!-- Role Line & Editorial Value Proposition -->
@@ -1586,7 +1638,7 @@
               class="w-8 h-8 object-contain brightness-0 invert"
             />
             <p class="font-display text-xl font-bold uppercase tracking-tight">
-              SAIMOND JAMES <span class="text-neutral-500">M. LIN</span>
+              SAIMOND <span class="text-neutral-500">LIN</span>
             </p>
           </div>
           <p class="text-sm text-neutral-400 font-light max-w-md leading-relaxed">
@@ -1615,7 +1667,7 @@
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-        <p>&copy; 2026 Saimond James M. Lin. All rights reserved.</p>
+        <p>&copy; 2026 Saimond Lin. All rights reserved.</p>
         <div class="flex flex-wrap gap-6">
           <a href="#top" class="hover:text-white transition-colors">Home</a>
           <a href="#projects" class="hover:text-white transition-colors">Projects</a>
@@ -1873,10 +1925,10 @@
     class="font-mono text-[9px] uppercase tracking-widest bg-neutral-950 text-white px-2 py-0.5 border border-neutral-800 whitespace-nowrap"
   ></div>
 
-  <!-- ==================== AUTONOMOUS GUIDED CURSOR ==================== -->
-  <div id="guide-cursor" aria-hidden="true">
-    <div class="guide-pulse-ring"></div>
-    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" class="drop-shadow-md">
+  <!-- ==================== AUTONOMOUS GUIDED CURSOR + ATTACHED SPEECH BUBBLE ==================== -->
+  <div id="guide-cursor" role="region" aria-label="Saimond's Interactive Cursor Tour">
+    <div class="guide-pulse-ring" aria-hidden="true"></div>
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" class="drop-shadow-md" aria-hidden="true">
       <path
         d="M3 2L22 11.5L13.2 13.8L10.4 23L3 2Z"
         fill="#0A0A0A"
@@ -1885,12 +1937,84 @@
         stroke-linejoin="miter"
       />
     </svg>
-    <div
-      id="guide-cursor-tag"
-      class="ml-5 -mt-1 inline-flex items-center gap-1.5 bg-neutral-950 text-white border border-neutral-700 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest whitespace-nowrap shadow-lg"
-    >
-      <span class="w-1.5 h-1.5 bg-emerald-400 inline-block animate-pulse"></span>
-      <span id="guide-cursor-tag-text">SAIMOND'S GUIDE</span>
+
+    <!-- Conversational Speech Bubble Attached Directly Next to Cursor -->
+    <div id="guide-bubble" class="bg-white border border-neutral-950 shadow-2xl hidden">
+      <!-- Hairline Progress Rail -->
+      <div class="h-1 w-full bg-neutral-200 overflow-hidden">
+        <div id="tour-progress-bar" class="h-full bg-neutral-950 transition-all duration-500" style="width: 10%"></div>
+      </div>
+
+      <!-- Compact Speaker Header -->
+      <div class="bg-neutral-950 text-white px-3.5 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <img
+            src="resources/logo/saimond-lin-mark.png"
+            alt=""
+            class="w-4 h-4 object-contain brightness-0 invert flex-shrink-0"
+          />
+          <span class="font-mono text-[10px] uppercase tracking-widest font-semibold truncate">SAIMOND</span>
+          <span id="tour-step-counter" class="font-mono text-[9px] text-neutral-400">01/10</span>
+          <span id="tour-auto-status" class="font-mono text-[8px] uppercase tracking-widest text-emerald-400 border border-neutral-700 px-1 py-0.5">AUTO</span>
+        </div>
+        <button
+          type="button"
+          onclick="stopGuidedTour()"
+          aria-label="Exit guided cursor tour"
+          class="font-mono text-xs text-neutral-400 hover:text-white leading-none px-1"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Direct Conversational Speech Text -->
+      <div class="p-4 space-y-3">
+        <div>
+          <p id="tour-step-title" class="font-mono text-[9px] uppercase tracking-widest text-neutral-400 mb-1"></p>
+          <p class="text-xs sm:text-[13px] text-neutral-900 leading-relaxed font-normal">
+            <span id="tour-step-desc"></span><span id="guide-typing-caret" aria-hidden="true"></span>
+          </p>
+        </div>
+
+        <!-- Optional Interactive Action Button -->
+        <div id="tour-step-action-wrap" class="hidden">
+          <button
+            id="tour-step-action-btn"
+            type="button"
+            class="w-full font-mono text-[10px] uppercase tracking-widest border border-neutral-950 bg-neutral-50 text-neutral-950 hover:bg-neutral-950 hover:text-white px-3 py-2 transition-colors rounded-none"
+          ></button>
+        </div>
+
+        <!-- Compact Inline Controls -->
+        <div class="border-t border-neutral-200 pt-2.5 flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1">
+            <button
+              id="tour-prev-btn"
+              type="button"
+              onclick="tourPrevStep()"
+              class="font-mono text-[10px] uppercase tracking-wider border border-neutral-300 bg-white text-neutral-800 hover:border-neutral-950 px-2.5 py-1.5 transition-colors rounded-none"
+            >
+              &larr;
+            </button>
+            <button
+              id="tour-pause-btn"
+              type="button"
+              onclick="toggleTourAutoplay()"
+              class="font-mono text-[10px] uppercase tracking-wider border border-neutral-300 bg-neutral-100 text-neutral-800 hover:border-neutral-950 px-2.5 py-1.5 transition-colors rounded-none"
+            >
+              Pause
+            </button>
+          </div>
+          <button
+            id="tour-next-btn"
+            type="button"
+            onclick="tourNextStep()"
+            class="font-display text-[11px] uppercase tracking-wider font-semibold bg-neutral-950 text-white border border-neutral-950 hover:bg-neutral-800 px-3.5 py-1.5 transition-colors rounded-none"
+          >
+            Next &rarr;
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1904,7 +2028,7 @@
     <div class="bg-neutral-950 text-white px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 bg-emerald-400 inline-block animate-pulse"></span>
-        <span class="font-mono text-[10px] uppercase tracking-widest">INTERACTIVE CURSOR ASSISTANT</span>
+        <span class="font-mono text-[10px] uppercase tracking-widest">SAIMOND'S CURSOR GUIDE</span>
       </div>
       <button
         type="button"
@@ -1918,10 +2042,10 @@
     <div class="p-5 space-y-4">
       <div class="space-y-1.5">
         <h3 class="font-display text-base font-bold text-neutral-950 leading-snug">
-          Want my cursor to guide you through the portfolio?
+          Hey! Want me to walk you around my portfolio?
         </h3>
         <p class="text-xs text-neutral-600 leading-relaxed">
-          I can automatically navigate you across Saimond's projects, 31 verified certificates, 4K teaser video, and CV—with musical feedback along the way.
+          My cursor can guide you directly through my projects, 31 verified certificates, teaser video, and resume—talking you through each stop as we go.
         </p>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -1930,7 +2054,7 @@
           onclick="startGuidedTour()"
           class="flex-1 font-display text-xs uppercase tracking-wider font-semibold bg-neutral-950 text-white px-4 py-2.5 border border-neutral-950 hover:bg-neutral-800 transition-colors rounded-none"
         >
-          Yes, Guide Me &rarr;
+          Yes, Show Me Around &rarr;
         </button>
         <button
           type="button"
@@ -1938,82 +2062,6 @@
           class="font-mono text-[10px] uppercase tracking-widest bg-neutral-100 text-neutral-700 border border-neutral-300 px-3.5 py-2.5 hover:border-neutral-950 hover:text-neutral-950 transition-colors rounded-none"
         >
           Explore Solo
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ==================== ACTIVE GUIDED TOUR NARRATION DOCK ==================== -->
-  <aside
-    id="tour-control-dock"
-    role="region"
-    aria-label="Guided Portfolio Tour Controls"
-    class="fixed bottom-5 left-5 right-5 sm:right-auto sm:w-[420px] z-[92] bg-white border border-neutral-950 shadow-2xl hidden"
-  >
-    <!-- Hairline Progress Bar -->
-    <div class="h-1 w-full bg-neutral-200 overflow-hidden">
-      <div id="tour-progress-bar" class="h-full bg-neutral-950 transition-all duration-500" style="width: 10%"></div>
-    </div>
-
-    <div class="bg-neutral-950 text-white px-4 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2 h-2 bg-emerald-400 inline-block animate-pulse flex-shrink-0"></span>
-        <span id="tour-step-counter" class="font-mono text-[10px] uppercase tracking-widest">STEP 01 / 10</span>
-        <span id="tour-auto-status" class="font-mono text-[9px] uppercase tracking-widest text-neutral-400 border border-neutral-700 px-1.5 py-0.5">AUTO</span>
-      </div>
-      <button
-        type="button"
-        onclick="stopGuidedTour()"
-        class="font-mono text-[10px] uppercase tracking-widest text-neutral-300 hover:text-white transition-colors"
-      >
-        Exit [ESC]
-      </button>
-    </div>
-
-    <div class="p-5 space-y-3.5">
-      <div>
-        <p id="tour-step-eyebrow" class="font-mono text-[10px] uppercase tracking-widest text-neutral-400"></p>
-        <h3 id="tour-step-title" class="font-display text-base sm:text-lg font-bold text-neutral-950 mt-0.5"></h3>
-        <p id="tour-step-desc" class="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed mt-1.5"></p>
-      </div>
-
-      <!-- Optional contextual action button for the current stop -->
-      <div id="tour-step-action-wrap" class="hidden pt-1">
-        <button
-          id="tour-step-action-btn"
-          type="button"
-          class="w-full font-mono text-[11px] uppercase tracking-widest border border-neutral-950 bg-neutral-50 text-neutral-950 hover:bg-neutral-950 hover:text-white px-3.5 py-2 transition-colors rounded-none"
-        ></button>
-      </div>
-
-      <!-- Navigation Controls -->
-      <div class="border-t border-neutral-200 pt-3.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
-          <button
-            id="tour-prev-btn"
-            type="button"
-            onclick="tourPrevStep()"
-            class="font-mono text-[10px] uppercase tracking-widest border border-neutral-300 bg-white text-neutral-800 hover:border-neutral-950 px-3 py-2 transition-colors rounded-none"
-          >
-            &larr; Prev
-          </button>
-          <button
-            id="tour-pause-btn"
-            type="button"
-            onclick="toggleTourAutoplay()"
-            class="font-mono text-[10px] uppercase tracking-widest border border-neutral-300 bg-neutral-100 text-neutral-800 hover:border-neutral-950 px-3 py-2 transition-colors rounded-none"
-          >
-            Pause
-          </button>
-        </div>
-
-        <button
-          id="tour-next-btn"
-          type="button"
-          onclick="tourNextStep()"
-          class="font-display text-xs uppercase tracking-wider font-semibold bg-neutral-950 text-white border border-neutral-950 hover:bg-neutral-800 px-4 py-2 transition-colors rounded-none"
-        >
-          Next Stop &rarr;
         </button>
       </div>
     </div>

@@ -1032,7 +1032,12 @@
     modal.classList.remove("hidden");
     modal.classList.add("flex");
     document.body.style.overflow = "hidden";
-    if (window.PortfolioAudio) window.PortfolioAudio.modalOpen();
+    if (window.PortfolioAudio) {
+      if (typeof window.PortfolioAudio.pauseLofi === "function") {
+        window.PortfolioAudio.pauseLofi();
+      }
+      window.PortfolioAudio.modalOpen();
+    }
   };
 
   window.closeVideoModal = function () {
@@ -1053,7 +1058,8 @@
     const modal = document.getElementById("cv-modal");
     const iframe = document.getElementById("cv-iframe");
     if (!iframe.src) {
-      iframe.src = encodeAssetPath(DATA.profile.cvPath);
+      const ver = DATA.profile.cvVersion ? `?v=${encodeURIComponent(DATA.profile.cvVersion)}` : "";
+      iframe.src = encodeAssetPath(DATA.profile.cvPath) + ver;
     }
     modal.classList.remove("hidden");
     modal.classList.add("flex");

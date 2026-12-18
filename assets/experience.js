@@ -1,6 +1,6 @@
 // Interactive Experience Engine — Saimond James M. Lin Portfolio
 // 1. Precision Cursor Detection (Tracker + Surface Spotlight + Magnetic Pull + Click Ripples)
-// 2. Musical Button Sound Synthesizer & Optional Ambient Pad (Web Audio API)
+// 2. Musical Button Sound Synthesizer & 74 BPM Lo-Fi Study Beats Engine (Web Audio API)
 // 3. Guided Cursor Notification & 10-Step Autonomous Portfolio Navigator
 
 (function () {
@@ -8,7 +8,7 @@
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // =========================================================================
-  // 1. MUSICAL WEB AUDIO SYNTHESIZER (BUTTON MUSIC + OPTIONAL AMBIENT PAD)
+  // 1. MUSICAL WEB AUDIO SYNTHESIZER (BUTTON MUSIC + 74 BPM LO-FI BEATS)
   // =========================================================================
   const SFX_STORAGE_KEY = "sl-portfolio-sfx-v2";
   let sfxEnabled = true;
@@ -22,9 +22,19 @@
   let audioCtx = null;
   let melodyIndex = 0;
   let lastHoverAt = 0;
-  let ambientRunning = false;
-  let ambientTimer = null;
-  let ambientStep = 0;
+
+  // Lo-Fi Background Music Engine State
+  let lofiRunning = false;
+  let lofiTimer = null;
+  let lofiMasterGain = null;
+  let lofiTapeFilter = null;
+  let lofiNoiseBuffer = null;
+  let lofiVinylSource = null;
+  let lofiNextStepTime = 0;
+  let lofiStepIndex = 0;
+
+  const LOFI_BPM = 74;
+  const LOFI_SIXTEENTH = 60 / LOFI_BPM / 4; // ~0.2027s per 16th note
 
   // Warm C-Major9 / Pentatonic melodic sequence for selecting buttons
   const SELECT_MELODY = [
@@ -40,12 +50,28 @@
     659.25  // E5
   ];
 
-  // Minimalist Rhodes-like ambient chord progressions (Hz)
-  const AMBIENT_CHORDS = [
-    [261.63, 329.63, 392.0, 493.88], // Cmaj7
-    [220.0, 261.63, 329.63, 392.0],  // Am7
-    [174.61, 220.0, 261.63, 329.63], // Fmaj7
-    [196.0, 246.94, 293.66, 392.0]   // G6
+  // Classic chill jazzy 4-bar Lo-Fi Rhodes progression (Fmaj9 -> Em7 -> Dm9 -> Cmaj9)
+  const LOFI_PROGRESSION = [
+    {
+      root: 87.31, // F2
+      chord: [174.61, 220.0, 261.63, 329.63, 392.0], // Fmaj9
+      licks: { 6: 659.25, 11: 783.99, 14: 880.0 }
+    },
+    {
+      root: 82.41, // E2
+      chord: [164.81, 196.0, 246.94, 293.66, 392.0], // Em7
+      licks: { 4: 783.99, 10: 659.25, 14: 587.33 }
+    },
+    {
+      root: 73.42, // D2
+      chord: [146.83, 220.0, 261.63, 329.63, 349.23], // Dm9
+      licks: { 6: 523.25, 12: 659.25, 15: 783.99 }
+    },
+    {
+      root: 65.41, // C2
+      chord: [130.81, 196.0, 246.94, 293.66, 329.63], // Cmaj9
+      licks: { 3: 880.0, 8: 783.99, 13: 659.25 }
+    }
   ];
 
   function ensureAudioContext() {
@@ -167,36 +193,318 @@
     }
   }
 
-  // Gentle Ambient Chord Pad Loop (toggled by user)
-  function triggerAmbientChord() {
-    if (!ambientRunning) return;
+  // ==================== 74 BPM LO-FI STUDY BEATS ENGINE ====================
+  function getNoiseBuffer(ctx) {
+    if (lofiNoiseBuffer && lofiNoiseBuffer.sampleRate === ctx.sampleRate) {
+      return lofiNoiseBuffer;
+    }
+    const len = ctx.sampleRate * 3;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let lastOut = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      // Warm pink/brown-tinted noise with occasional gentle vinyl dust crackles
+      lastOut = (lastOut + 0.04 * white) / 1.04;
+      let sample = lastOut * 2.2;
+      if (Math.random() < 0.00045) {
+        sample += (Math.random() * 2 - 1) * 0.45;
+      }
+      data[i] = Math.max(-1, Math.min(1, sample));
+    }
+    lofiNoiseBuffer = buf;
+    return buf;
+  }
+
+  function ensureLofiBus(ctx) {
+    if (!lofiTapeFilter) {
+      lofiTapeFilter = ctx.createBiquadFilter();
+      lofiTapeFilter.type = "lowpass";
+      lofiTapeFilter.frequency.setValueAtTime(2150, ctx.currentTime);
+      lofiTapeFilter.Q.setValueAtTime(0.65, ctx.currentTime);
+
+      lofiMasterGain = ctx.createGain();
+      lofiMasterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+      lofiTapeFilter.connect(lofiMasterGain);
+      lofiMasterGain.connect(ctx.destination);
+    }
+    return lofiTapeFilter;
+  }
+
+  function startVinylTexture(ctx, dest) {
+    stopVinylTexture();
+    const src = ctx.createBufferSource();
+    src.buffer = getNoiseBuffer(ctx);
+    src.loop = true;
+
+    const hp = ctx.createBiquadFilter();
+    hp.type = "bandpass";
+    hp.frequency.setValueAtTime(1450, ctx.currentTime);
+    hp.Q.setValueAtTime(0.8, ctx.currentTime);
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.022, ctx.currentTime);
+
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(dest);
+    src.start();
+    lofiVinylSource = src;
+  }
+
+  function stopVinylTexture() {
+    if (lofiVinylSource) {
+      try {
+        lofiVinylSource.stop();
+        lofiVinylSource.disconnect();
+      } catch (e) {
+        // already stopped
+      }
+      lofiVinylSource = null;
+    }
+  }
+
+  function scheduleLofiKick(ctx, dest, time, velocity) {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(118, time);
+    osc.frequency.exponentialRampToValueAtTime(42, time + 0.115);
+
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(0.22 * velocity, time + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+
+    osc.connect(g);
+    g.connect(dest);
+    osc.start(time);
+    osc.stop(time + 0.26);
+  }
+
+  function scheduleLofiSnare(ctx, dest, time, velocity) {
+    // Soft brushed noise snare
+    const noise = ctx.createBufferSource();
+    noise.buffer = getNoiseBuffer(ctx);
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(1750, time);
+    bp.Q.setValueAtTime(0.9, time);
+
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, time);
+    ng.gain.linearRampToValueAtTime(0.11 * velocity, time + 0.008);
+    ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.16);
+
+    noise.connect(bp);
+    bp.connect(ng);
+    ng.connect(dest);
+    noise.start(time, Math.random() * 1.5, 0.18);
+
+    // Muted woody body thump
+    const osc = ctx.createOscillator();
+    const og = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(195, time);
+    osc.frequency.exponentialRampToValueAtTime(125, time + 0.07);
+    og.gain.setValueAtTime(0.0001, time);
+    og.gain.linearRampToValueAtTime(0.065 * velocity, time + 0.005);
+    og.gain.exponentialRampToValueAtTime(0.0001, time + 0.09);
+
+    osc.connect(og);
+    og.connect(dest);
+    osc.start(time);
+    osc.stop(time + 0.1);
+  }
+
+  function scheduleLofiHat(ctx, dest, time, velocity) {
+    const noise = ctx.createBufferSource();
+    noise.buffer = getNoiseBuffer(ctx);
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.setValueAtTime(5200, time);
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(0.036 * velocity, time + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.048);
+
+    noise.connect(hp);
+    hp.connect(g);
+    g.connect(dest);
+    noise.start(time, Math.random() * 1.8, 0.06);
+  }
+
+  function scheduleLofiBass(ctx, dest, time, freq, dur) {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, time);
+
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(0.11, time + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+    osc.connect(g);
+    g.connect(dest);
+    osc.start(time);
+    osc.stop(time + dur + 0.03);
+  }
+
+  function scheduleRhodesChord(ctx, dest, time, notes, barDur) {
+    // Subtle analog tape wow pitch drift
+    const drift = (Math.random() - 0.5) * 3.5;
+    notes.forEach((freq, idx) => {
+      const strumTime = time + idx * 0.022;
+
+      // Primary warm electric piano tine
+      const osc = ctx.createOscillator();
+      const oscDetuned = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, strumTime);
+      osc.detune.setValueAtTime(drift - 3.5, strumTime);
+
+      oscDetuned.type = "triangle";
+      oscDetuned.frequency.setValueAtTime(freq, strumTime);
+      oscDetuned.detune.setValueAtTime(drift + 4.0, strumTime);
+
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(1650, strumTime);
+      lp.frequency.exponentialRampToValueAtTime(620, strumTime + barDur * 0.9);
+
+      g.gain.setValueAtTime(0.0001, strumTime);
+      g.gain.linearRampToValueAtTime(0.034, strumTime + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.015, strumTime + barDur * 0.45);
+      g.gain.exponentialRampToValueAtTime(0.0001, strumTime + barDur * 0.96);
+
+      osc.connect(lp);
+      oscDetuned.connect(lp);
+      lp.connect(g);
+      g.connect(dest);
+
+      osc.start(strumTime);
+      oscDetuned.start(strumTime);
+      osc.stop(strumTime + barDur);
+      oscDetuned.stop(strumTime + barDur);
+    });
+  }
+
+  function scheduleRhodesLick(ctx, dest, time, freq) {
+    // Cozy Rhodes melodic sprinkle with gentle tape echo
+    [0, 0.34].forEach((echoDelay, pass) => {
+      const t = time + echoDelay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      osc.detune.setValueAtTime(pass === 0 ? 0 : 6, t);
+
+      const peak = pass === 0 ? 0.032 : 0.013;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(peak, t + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.58);
+
+      osc.connect(g);
+      g.connect(dest);
+      osc.start(t);
+      osc.stop(t + 0.62);
+    });
+  }
+
+  function runLofiScheduler() {
+    if (!lofiRunning) return;
     const ctx = ensureAudioContext();
     if (!ctx) return;
-    const chord = AMBIENT_CHORDS[ambientStep % AMBIENT_CHORDS.length];
-    ambientStep += 1;
+    const dest = ensureLofiBus(ctx);
 
-    const now = ctx.currentTime;
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(900, now);
-    filter.connect(ctx.destination);
+    // Schedule 180ms ahead for rock-solid lo-fi groove timing
+    while (lofiNextStepTime < ctx.currentTime + 0.18) {
+      const stepInBar = lofiStepIndex % 16;
+      const barIndex = Math.floor(lofiStepIndex / 16) % LOFI_PROGRESSION.length;
+      const barData = LOFI_PROGRESSION[barIndex];
 
-    chord.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = i === 0 ? "sine" : "triangle";
-      osc.frequency.setValueAtTime(freq, now);
+      // Subtle lo-fi swing on odd 16th notes
+      const swingOffset = stepInBar % 2 === 1 ? 0.022 : 0;
+      const t = lofiNextStepTime + swingOffset;
 
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.016, now + 1.3);
-      gain.gain.linearRampToValueAtTime(0.011, now + 3.4);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.9);
+      // Bar downbeat: lush strummed Rhodes jazz chord + warm root bass
+      if (stepInBar === 0) {
+        scheduleRhodesChord(ctx, dest, t, barData.chord, LOFI_SIXTEENTH * 16);
+        scheduleLofiBass(ctx, dest, t, barData.root, LOFI_SIXTEENTH * 7.5);
+      }
 
-      osc.connect(gain);
-      gain.connect(filter);
-      osc.start(now);
-      osc.stop(now + 5.0);
-    });
+      // Secondary warm chord pulse on beat 3.5 (syncopated lo-fi bounce)
+      if (stepInBar === 10) {
+        scheduleLofiBass(ctx, dest, t, barData.root * 1.0, LOFI_SIXTEENTH * 5.5);
+      }
+
+      // Boom-bap lo-fi kick pattern
+      if (stepInBar === 0) scheduleLofiKick(ctx, dest, t, 1.0);
+      if (stepInBar === 7) scheduleLofiKick(ctx, dest, t, 0.55);
+      if (stepInBar === 10) scheduleLofiKick(ctx, dest, t, 0.9);
+
+      // Laid-back brushed snare on beats 2 & 4
+      if (stepInBar === 4 || stepInBar === 12) {
+        scheduleLofiSnare(ctx, dest, t + 0.008, stepInBar === 4 ? 0.85 : 0.95);
+      }
+
+      // Soft swung hi-hats on 8ths + gentle ghost 16th
+      if (stepInBar % 2 === 0) {
+        scheduleLofiHat(ctx, dest, t, stepInBar % 4 === 0 ? 0.85 : 0.5);
+      } else if (stepInBar === 15) {
+        scheduleLofiHat(ctx, dest, t, 0.35);
+      }
+
+      // Sparse melodic Rhodes sparkles
+      if (barData.licks && barData.licks[stepInBar]) {
+        scheduleRhodesLick(ctx, dest, t, barData.licks[stepInBar]);
+      }
+
+      lofiNextStepTime += LOFI_SIXTEENTH;
+      lofiStepIndex += 1;
+    }
+  }
+
+  function startLofiMusic() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const dest = ensureLofiBus(ctx);
+
+    lofiRunning = true;
+    lofiStepIndex = 0;
+    lofiNextStepTime = ctx.currentTime + 0.06;
+
+    // Smoothly fade in master lo-fi bus
+    lofiMasterGain.gain.cancelScheduledValues(ctx.currentTime);
+    lofiMasterGain.gain.setValueAtTime(Math.max(0.0001, lofiMasterGain.gain.value), ctx.currentTime);
+    lofiMasterGain.gain.linearRampToValueAtTime(0.75, ctx.currentTime + 0.9);
+
+    startVinylTexture(ctx, dest);
+    runLofiScheduler();
+    if (lofiTimer) clearInterval(lofiTimer);
+    lofiTimer = setInterval(runLofiScheduler, 60);
+    updateAudioUi();
+  }
+
+  function stopLofiMusic() {
+    lofiRunning = false;
+    if (lofiTimer) {
+      clearInterval(lofiTimer);
+      lofiTimer = null;
+    }
+    if (audioCtx && lofiMasterGain) {
+      const now = audioCtx.currentTime;
+      lofiMasterGain.gain.cancelScheduledValues(now);
+      lofiMasterGain.gain.setValueAtTime(Math.max(0.0001, lofiMasterGain.gain.value), now);
+      lofiMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    }
+    setTimeout(() => {
+      if (!lofiRunning) stopVinylTexture();
+    }, 380);
+    updateAudioUi();
   }
 
   function updateAudioUi() {
@@ -215,13 +523,13 @@
     const ambInd = document.getElementById("ambient-indicator");
     const ambLbl = document.getElementById("ambient-label");
     if (ambBtn && ambInd && ambLbl) {
-      ambBtn.setAttribute("aria-pressed", String(ambientRunning));
-      ambLbl.textContent = ambientRunning ? "MUSIC: ON" : "MUSIC: OFF";
-      ambInd.className = ambientRunning
+      ambBtn.setAttribute("aria-pressed", String(lofiRunning));
+      ambLbl.textContent = lofiRunning ? "LO-FI: ON" : "LO-FI: OFF";
+      ambInd.className = lofiRunning
         ? "w-1.5 h-1.5 bg-emerald-600 inline-block animate-pulse"
         : "w-1.5 h-1.5 bg-neutral-300 inline-block";
-      ambBtn.classList.toggle("text-neutral-950", ambientRunning);
-      ambBtn.classList.toggle("text-neutral-600", !ambientRunning);
+      ambBtn.classList.toggle("text-neutral-950", lofiRunning);
+      ambBtn.classList.toggle("text-neutral-600", !lofiRunning);
     }
   }
 
@@ -237,16 +545,11 @@
   };
 
   window.toggleAmbientMusic = function () {
-    ambientRunning = !ambientRunning;
-    if (ambientRunning) {
-      ensureAudioContext();
-      triggerAmbientChord();
-      ambientTimer = setInterval(triggerAmbientChord, 4400);
-    } else if (ambientTimer) {
-      clearInterval(ambientTimer);
-      ambientTimer = null;
+    if (lofiRunning) {
+      stopLofiMusic();
+    } else {
+      startLofiMusic();
     }
-    updateAudioUi();
   };
 
   window.PortfolioAudio = {
@@ -254,7 +557,10 @@
     hover: playHoverTick,
     modalOpen: playModalOpenChord,
     modalClose: playModalCloseChord,
-    tourStep: playTourStepChord
+    tourStep: playTourStepChord,
+    pauseLofi: () => {
+      if (lofiRunning) stopLofiMusic();
+    }
   };
 
   // Global delegated sound triggers on button/link/card selection
@@ -577,7 +883,7 @@
       targetSelector: "#attachments .grid",
       eyebrow: "STOP 09 // DIRECT ATTACHMENTS VAULT",
       title: "Documents, 4K Video & System Visuals",
-      desc: "One-click access to Saimond's 3-page Curriculum Vitae PDF, local 4K Virtual Museum teaser, published AACCUP accreditation video, and COSMOS Platform UI.",
+      desc: "One-click access to Saimond's updated 2-page Curriculum Vitae PDF, Virtual Museum teaser video, published AACCUP accreditation video, and COSMOS Platform UI.",
       cursorTag: "MEDIA VAULT",
       actionLabel: "Preview Curriculum Vitae (PDF) →",
       onAction: () => {

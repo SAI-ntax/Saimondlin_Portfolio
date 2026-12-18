@@ -22,10 +22,11 @@ window.PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/saimond-lin-ab5215299/",
     github: "https://github.com/SAI-ntax",
     cvPath: "resources/CV/CV_Saimond James M.pdf",
+    cvVersion: "2",
     summary:
-      "Over three consecutive academic years (A.Y. 2023–2024 through A.Y. 2025–2026) at the University of Rizal System – Morong Campus, I progressed from cross-departmental technical production into cohort representation, committee operations, full-lifecycle competition chairing, and concurrent executive leadership across three student organizations—COSSB, TIPA, and SRO—alongside inter-organizational production support for SMS.",
+      "Dynamic student leader and aspiring IT/Technical Project Manager with extensive experience orchestrating large-scale academic events, hackathons, and seminars across three consecutive academic years (A.Y. 2023–2024 through A.Y. 2025–2026) at URS Morong. Proven ability to spearhead external communications, manage end-to-end logistics, and collaborate with government agencies like DOST-ASTI and DICT while holding concurrent executive roles across COSSB, SRO, and TIPA.",
     pmPositioning:
-      "Ready for entry-level Technical Project Manager and Project Coordinator roles (aligned with PMI CAPM & Google Project Management certification pathways), bridging hands-on CS/data engineering fluency (PHP/MySQL, Python, SQL, Git, Agile/Jira workflows) with verified stakeholder, budget, risk, QA, and multi-workstream event delivery."
+      "Combines hands-on technical proficiency in software development (PHP, Java, C#, JavaScript, Python, MySQL, Agile SDLC, UI/UX) and data analytics with strong organizational, System Analyst, budget, QA, and stakeholder management skills—ready for entry-level Technical Project Manager, IT Project Manager, and Junior Project Coordinator roles."
   },
 
   metrics: [
@@ -90,53 +91,56 @@ window.PORTFOLIO_DATA = {
   capabilityMatrix: [
     {
       code: "CAP-01",
-      category: "Project & Program Management",
+      category: "Project Management & Systems Analysis",
       items: [
+        "IT Project Management",
+        "System Analyst",
+        "Agile SDLC / Jira",
         "Scope & Charter Definition",
         "Master Scheduling",
         "Multi-Workstream Delivery",
-        "Agile / Jira Workflows",
         "Risk & Incident Escalation",
         "Budget & Liquidation Control",
-        "QA & Acceptance Gatekeeping",
-        "Stakeholder Liaison"
+        "QA & Stakeholder Liaison"
       ]
     },
     {
       code: "CAP-02",
-      category: "Software, Web & Systems",
+      category: "Software, Web & UI/UX Development",
       items: [
         "PHP",
         "JavaScript",
         "HTML5 / CSS3",
         "Java",
         "C#",
-        "Web & Mobile Architecture",
-        "NFC Integration",
-        "Git Version Control"
+        "Web & Mobile Development",
+        "UI/UX Design & Debugging",
+        "NFC Integration & Cloud Deploy"
       ]
     },
     {
       code: "CAP-03",
-      category: "Data Analytics & AI Fluency",
+      category: "Data Analytics, Algorithms & AI",
       items: [
+        "Data Analytics",
         "Python",
         "SQL / MySQL",
-        "Data Analysis & Visualization",
-        "Data Cleaning & Reporting",
-        "AI Prompt Engineering",
-        "Ethical AI & GenAI Governance"
+        "Problem-Solving",
+        "Code Optimization",
+        "Prompt Engineering",
+        "Conflict-Detection Algorithms"
       ]
     },
     {
       code: "CAP-04",
-      category: "Technical Production & Media",
+      category: "Tools, Platforms & Production",
       items: [
+        "GitHub & Git",
+        "Google Workspace",
+        "MS Office",
+        "Canva & Adobe Photoshop",
+        "DaVinci Resolve",
         "Live AV Run-of-Show",
-        "Stage & Theater Direction",
-        "DaVinci Resolve (Video Editing)",
-        "Adobe Photoshop",
-        "Canva Brand Systems",
         "Digital Exhibit Architecture"
       ]
     },
@@ -294,54 +298,56 @@ window.PORTFOLIO_DATA = {
       certId: null,
       category: "Technical Research & Software",
       subCategory: "Full-Stack Web, Mobile & NFC Systems",
-      impactBadge: "NFC + REAL-TIME MONITORING",
+      impactBadge: "4.89 / 5.0 UTAUT RATING",
       title: "COSMOS Platform — Classroom Organization, Scheduling & Monitoring Operation System",
-      printedRole: "Co-Developer & Technical Systems Lead",
-      narrativeRole: "Co-Developer (Web, Mobile & NFC Integration)",
-      organization: "B.S. Computer Science Research — URS Morong",
+      printedRole: "Lead Developer and Researcher",
+      narrativeRole: "Lead Developer and Researcher (PHP/MySQL, NFC & Agile SDLC)",
+      organization: "University of Rizal System – Morong Campus",
       academicYear: "A.Y. 2025–2026",
-      eventDate: "Ongoing Thesis / Capstone Research",
+      eventDate: "Academic Research & Cloud Beta Deployment",
       issueDate: "2025–2026",
       venue: "University of Rizal System – Morong Campus",
       namePrinted: "Saimond James M. Lin",
       issuingBody: "Department of Computer Science, College of Science",
       signatories: [],
-      verification: "Software Deliverable",
-      verificationDetail: "Live UI Architecture Preview attached (COSMOS_UI.png)",
+      verification: "UTAUT Validated (4.89/5.0)",
+      verificationDetail: "4.89/5.0 ('Strongly Agree') acceptability rating with university administrators & faculty · UI preview attached",
       certificateType: "Research System",
       image: "resources/projects/COSMOS_UI.png",
       isSoftwarePreview: true,
       summary:
-        "Co-developed a comprehensive web and mobile-based scheduling and classroom monitoring platform integrating NFC technology for real-time academic and administrative tracking.",
+        "Led development and research for a web and mobile classroom scheduling and real-time monitoring platform using PHP, MySQL, HTML5, CSS3, JavaScript, and NFC—achieving a 4.89/5.0 ('Strongly Agree') UTAUT system acceptability rating.",
       scopeDetails: [
-        "Integrates NFC hardware tap workflows with centralized database logging to automate classroom utilization tracking, schedule validation, and administrative oversight.",
-        "Demonstrates technical fluency across full-stack PHP/JS/MySQL architecture, UI prototyping, and requirements engineering."
+        "Full-Stack & Agile Delivery: Built using PHP, MySQL, HTML5, CSS3, and JavaScript under Agile SDLC for iterative design and cloud deployment.",
+        "NFC + Automated Conflict Detection: Integrated Near Field Communication (NFC) hardware and conflict-detection algorithms to optimize room allocation, track live classroom usage, and eliminate manual scheduling overlaps.",
+        "Validated User Acceptance: Earned a 4.89/5.0 ('Strongly Agree') UTAUT acceptability score during beta testing with university administrators and faculty."
       ],
       whatIDid: [
         {
-          heading: "System & Database Architecture",
+          heading: "Full-Stack Architecture & Agile SDLC",
           detail:
-            "Designed relational database schemas and real-time scheduling workflows connecting web dashboards with mobile NFC check-in endpoints."
+            "Developed the comprehensive web and mobile-based scheduling and monitoring platform using PHP, MySQL, HTML5, CSS3, and JavaScript, running iterative Agile sprints through cloud deployment."
         },
         {
-          heading: "NFC Hardware-to-Web Integration",
+          heading: "NFC & Automated Conflict-Detection Algorithms",
           detail:
-            "Bridged physical classroom NFC tags with live status indicators for administrative visibility and conflict reduction."
+            "Integrated Near Field Communication (NFC) tap check-ins with automated conflict-detection logic to optimize room allocation, track classroom utilization in real time, and eliminate manual scheduling overlaps."
         },
         {
-          heading: "UI/UX & Operational Workflows",
+          heading: "UTAUT Beta Validation (4.89/5.0)",
           detail:
-            "Crafted responsive monitoring dashboards tailored for academic coordinators, faculty, and department administrators."
+            "Conducted structured beta testing with university administrators and faculty under the UTAUT evaluation model, achieving a 4.89/5.0 ('Strongly Agree') system acceptability rating."
         }
       ],
       tags: [
-        "Web & Mobile Dev",
+        "Lead Developer",
+        "PHP / MySQL / JS",
         "NFC Integration",
-        "MySQL / Database Design",
-        "Requirements Engineering",
-        "Real-Time Monitoring"
+        "Agile SDLC",
+        "Conflict-Detection Algorithms",
+        "UTAUT 4.89/5.0"
       ],
-      note: "Featured technical research project demonstrating CS systems depth alongside PM leadership."
+      note: "Updated directly from Curriculum Vitae: achieved a 4.89/5.0 ('Strongly Agree') UTAUT acceptability rating during university beta testing."
     }
   ],
 
